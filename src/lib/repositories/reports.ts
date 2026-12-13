@@ -22,6 +22,7 @@ export type PaymentTotal = {
 export type ReportSummary = {
   revenue: number;
   orderCount: number;
+  voidCount: number;
   average: number;
   bestSellers: BestSeller[];
   payments: PaymentTotal[];
@@ -49,6 +50,7 @@ export async function getReportSummary(range: ReportRange): Promise<ReportSummar
 
   const revenue = paid.reduce((total, order) => total + order.total, 0);
   const orderCount = paid.length;
+  const voidCount = orders.length - paid.length;
   const average = orderCount > 0 ? Math.round(revenue / orderCount) : 0;
 
   const sellers = new Map<string, BestSeller>();
@@ -77,5 +79,5 @@ export async function getReportSummary(range: ReportRange): Promise<ReportSummar
     };
   });
 
-  return { revenue, orderCount, average, bestSellers, payments };
+  return { revenue, orderCount, voidCount, average, bestSellers, payments };
 }

@@ -8,7 +8,11 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 function isSubPage(pathname: string) {
-  return pathname.startsWith('/produk/') || pathname.startsWith('/stok/');
+  return (
+    pathname.startsWith('/produk/') ||
+    pathname.startsWith('/stok/') ||
+    pathname.startsWith('/laporan/')
+  );
 }
 
 export function AppShell() {
