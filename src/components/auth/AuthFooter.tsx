@@ -25,7 +25,7 @@ export function AuthFooter({ linkLabel, href, prompt, note }: AuthFooterProps) {
 const styles = StyleSheet.create({
   footer: {
     alignItems: 'center',
-    gap: spacing.xs,
+    gap: spacing.xl,
   },
   row: {
     flexDirection: 'row',

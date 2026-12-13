@@ -29,38 +29,38 @@ export function AuthBrandPanel() {
 
 const styles = StyleSheet.create({
   panel: {
-    flex: 1,
+    width: '50%',
     backgroundColor: colors.primary,
     padding: spacing.xxxl + spacing.lg,
     overflow: 'hidden',
   },
   decoTop: {
     position: 'absolute',
-    width: 380,
-    height: 380,
-    borderRadius: 190,
+    width: 320,
+    height: 320,
+    borderRadius: 160,
     backgroundColor: '#6440C4',
-    top: -150,
-    right: -110,
+    top: 40,
+    right: 40,
   },
   decoBottom: {
     position: 'absolute',
-    width: 300,
-    height: 300,
-    borderRadius: 150,
+    width: 260,
+    height: 260,
+    borderRadius: 130,
     backgroundColor: '#6440C4',
-    bottom: -140,
-    left: -100,
+    bottom: 0,
+    left: 0,
   },
   logo: {
     width: 170,
     height: 40,
   },
   spacerTop: {
-    flex: 1.1,
+    flex: 1,
   },
   spacerBottom: {
-    flex: 1.4,
+    flex: 1,
   },
   headline: {
     fontFamily: fonts.semiBold,

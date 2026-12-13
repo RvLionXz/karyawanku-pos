@@ -54,16 +54,16 @@ export default function DaftarScreen() {
       footer={<AuthFooter prompt="Sudah punya akun?" linkLabel="Masuk" href="/masuk" />}
     >
       <Field
-        label="Nama warung"
+        label="Nama warung *"
         value={businessName}
         onChangeText={setBusinessName}
         placeholder="Nama warung"
         autoCapitalize="words"
         autoComplete="organization"
-        helper="Tampil di struk dan laporan."
+        helper="Tampil di struk"
       />
       <Field
-        label="Email"
+        label="Email *"
         value={email}
         onChangeText={setEmail}
         placeholder="nama@email.com"
@@ -71,7 +71,7 @@ export default function DaftarScreen() {
         autoComplete="email"
       />
       <Field
-        label="Kata sandi"
+        label="Kata sandi *"
         value={password}
         onChangeText={setPassword}
         placeholder="Minimal 8 karakter"

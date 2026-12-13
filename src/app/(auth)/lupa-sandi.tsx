@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { AuthFooter } from '@/components/auth/AuthFooter';
 import { AuthLayout } from '@/components/ui/AuthLayout';
@@ -9,6 +10,7 @@ import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function LupaSandiScreen() {
+  const router = useRouter();
   const { resetPassword, configured } = useAuth();
   const { loading, error, setError, run } = useAuthAction();
   const [email, setEmail] = useState('');
@@ -31,6 +33,7 @@ export default function LupaSandiScreen() {
       title="Lupa sandi?"
       subtitle="Masukkan email, kami kirim tautan untuk atur ulang."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
+      onBack={() => router.replace('/masuk')}
       footer={
         <AuthFooter
           linkLabel="Kembali ke masuk"

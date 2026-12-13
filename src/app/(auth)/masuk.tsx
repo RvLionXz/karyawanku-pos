@@ -73,6 +73,5 @@ export default function MasukScreen() {
 const styles = StyleSheet.create({
   forgot: {
     alignItems: 'flex-end',
-    marginTop: -8,
   },
 });

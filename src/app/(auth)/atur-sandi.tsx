@@ -38,10 +38,11 @@ export default function AturSandiScreen() {
       title="Atur sandi baru"
       subtitle="Buat sandi baru minimal 8 karakter."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
+      onBack={() => router.replace('/masuk')}
       footer={<AuthFooter linkLabel="Kembali ke masuk" href="/masuk" />}
     >
       <Field
-        label="Kata sandi baru"
+        label="Kata sandi baru *"
         value={password}
         onChangeText={setPassword}
         placeholder="Minimal 8 karakter"
@@ -50,12 +51,13 @@ export default function AturSandiScreen() {
         helper="Minimal 8 karakter."
       />
       <Field
-        label="Konfirmasi sandi"
+        label="Konfirmasi sandi *"
         value={confirmation}
         onChangeText={setConfirmation}
         placeholder="Ulangi sandi baru"
         secureTextEntry
         autoComplete="new-password"
+        helper="Ulangi sandi yang sama"
         returnKeyType="go"
         onSubmitEditing={handleSubmit}
       />

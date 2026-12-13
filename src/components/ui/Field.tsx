@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   inputWrap: {
-    minHeight: 48,
+    minHeight: 44,
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
   actionLabel: {
     fontFamily: fonts.semiBold,
-    fontSize: 11,
+    fontSize: 12,
     color: colors.primary,
   },
   helper: {

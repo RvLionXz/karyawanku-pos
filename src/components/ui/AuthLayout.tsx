@@ -1,8 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import {
   Image,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -20,9 +22,10 @@ type AuthLayoutProps = {
   children: ReactNode;
   footer?: ReactNode;
   notice?: string | null;
+  onBack?: () => void;
 };
 
-export function AuthLayout({ title, subtitle, children, footer, notice }: AuthLayoutProps) {
+export function AuthLayout({ title, subtitle, children, footer, notice, onBack }: AuthLayoutProps) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= layout.desktopBreakpoint;
 
@@ -60,12 +63,27 @@ export function AuthLayout({ title, subtitle, children, footer, notice }: AuthLa
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView contentContainerStyle={styles.mobileScroll} keyboardShouldPersistTaps="handled">
-          <Image
-            source={require('../../../assets/brand/logo-color.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-          <View style={styles.mobileColumn}>{content}</View>
+          <View style={styles.mobileFrame}>
+            {onBack ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Kembali"
+                onPress={onBack}
+                style={styles.backButton}
+              >
+                <Ionicons name="arrow-back" size={20} color={colors.ink} />
+              </Pressable>
+            ) : (
+              <Image
+                source={require('../../../assets/brand/logo-color.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
+            )}
+            <View style={[styles.mobileColumn, onBack ? styles.mobileColumnBack : null]}>
+              {content}
+            </View>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -83,6 +101,7 @@ const styles = StyleSheet.create({
   },
   formSide: {
     flex: 1,
+    minWidth: 0,
     backgroundColor: colors.surface,
   },
   formScroll: {
@@ -93,6 +112,7 @@ const styles = StyleSheet.create({
   formColumn: {
     width: '100%',
     maxWidth: 400,
+    minHeight: 424,
     alignSelf: 'center',
   },
   mobilePage: {
@@ -102,14 +122,31 @@ const styles = StyleSheet.create({
   mobileScroll: {
     flexGrow: 1,
     padding: spacing.xl,
-    paddingTop: spacing.xxxl,
+    paddingTop: spacing.xxxl + spacing.sm,
   },
   logo: {
     width: 133,
     height: 32,
   },
+  backButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
   mobileColumn: {
-    marginTop: spacing.xxxl + spacing.sm,
+    marginTop: spacing.xxxl + spacing.xl,
+  },
+  mobileColumnBack: {
+    marginTop: spacing.xxl,
+  },
+  mobileFrame: {
+    width: '100%',
+    maxWidth: 420,
+    alignSelf: 'center',
   },
   title: {
     fontFamily: fonts.semiBold,
@@ -127,7 +164,7 @@ const styles = StyleSheet.create({
   },
   form: {
     marginTop: spacing.xl,
-    gap: spacing.xl,
+    gap: spacing.xxl,
   },
   footer: {
     marginTop: spacing.xl,
