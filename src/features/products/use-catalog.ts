@@ -9,6 +9,7 @@ export type Catalog = {
   loading: boolean;
   error: string | null;
   reload: () => Promise<void>;
+  refresh: () => Promise<void>;
 };
 
 export function useCatalog(): Catalog {
@@ -36,11 +37,15 @@ export function useCatalog(): Catalog {
     await load();
   }, [load]);
 
+  const refresh = useCallback(async () => {
+    await load();
+  }, [load]);
+
   useEffect(() => {
     // Memuat data awal sekali; setState terjadi setelah await, bukan render sinkron.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 
-  return { products, categories, loading, error, reload };
+  return { products, categories, loading, error, reload, refresh };
 }

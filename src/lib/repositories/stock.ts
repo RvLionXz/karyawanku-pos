@@ -1,23 +1,21 @@
 import { supabase } from '@/lib/supabase/client';
 import type { Product, StockMovement } from '@/types/entities';
 
-export type StockAdjustInput = {
-  productId: string;
-  mode: 'in' | 'adjust';
-  qty: number;
-  note?: string | null;
-};
+export type StockAdjustMode = 'in' | 'adjust';
 
-export type StockMovementRow = StockMovement & {
-  products: { name: string } | null;
-};
-
-export async function adjustStock(input: StockAdjustInput): Promise<Product> {
+export async function adjustStock(
+  productId: string,
+  mode: StockAdjustMode,
+  qty: number,
+  note?: string | null,
+  date?: Date,
+): Promise<Product> {
   const { data, error } = await supabase.rpc('adjust_stock', {
-    p_product_id: input.productId,
-    p_mode: input.mode,
-    p_qty: input.qty,
-    p_note: input.note ?? null,
+    p_product_id: productId,
+    p_mode: mode,
+    p_qty: qty,
+    p_note: note?.trim() || null,
+    p_created_at: (date ?? new Date()).toISOString(),
   });
 
   if (error) throw new Error(error.message);
@@ -27,14 +25,14 @@ export async function adjustStock(input: StockAdjustInput): Promise<Product> {
 export async function listStockMovements(
   productId: string,
   limit = 50,
-): Promise<StockMovementRow[]> {
+): Promise<StockMovement[]> {
   const { data, error } = await supabase
     .from('stock_movements')
-    .select('*, products(name)')
+    .select('*')
     .eq('product_id', productId)
     .order('created_at', { ascending: false })
     .limit(limit);
 
   if (error) throw new Error(error.message);
-  return (data as StockMovementRow[]) ?? [];
+  return (data as StockMovement[]) ?? [];
 }
