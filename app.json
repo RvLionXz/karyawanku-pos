@@ -11,6 +11,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "id.web.karyawanku",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#5830B8",
         "foregroundImage": "./assets/android-icon-foreground.png",
