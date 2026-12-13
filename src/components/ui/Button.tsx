@@ -1,0 +1,88 @@
+import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+import { colors, fonts, radius, spacing } from '@/constants/theme';
+
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+
+type ButtonProps = {
+  label: string;
+  onPress?: () => void;
+  variant?: Variant;
+  loading?: boolean;
+  disabled?: boolean;
+  fullWidth?: boolean;
+};
+
+const backgrounds: Record<Variant, string> = {
+  primary: colors.primary,
+  secondary: colors.surface,
+  ghost: 'transparent',
+  danger: colors.danger,
+};
+
+const textColors: Record<Variant, string> = {
+  primary: colors.surface,
+  secondary: colors.primary,
+  ghost: colors.primary,
+  danger: colors.surface,
+};
+
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  loading = false,
+  disabled = false,
+  fullWidth = false,
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
+      disabled={isDisabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.base,
+        { backgroundColor: backgrounds[variant] },
+        variant === 'secondary' && styles.bordered,
+        fullWidth && styles.fullWidth,
+        pressed && styles.pressed,
+        isDisabled && styles.disabled,
+      ]}
+    >
+      {loading ? (
+        <ActivityIndicator color={textColors[variant]} />
+      ) : (
+        <Text style={[styles.label, { color: textColors[variant] }]}>{label}</Text>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    minHeight: 48,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+  },
+  bordered: {
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  fullWidth: {
+    alignSelf: 'stretch',
+  },
+  pressed: {
+    opacity: 0.85,
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+  label: {
+    fontFamily: fonts.semiBold,
+    fontSize: 14,
+  },
+});
