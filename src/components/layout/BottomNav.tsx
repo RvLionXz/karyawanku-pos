@@ -34,7 +34,13 @@ export function BottomNav() {
         return (
           <Link key={item.href} href={item.href} asChild>
             <Pressable style={styles.item}>
-              <Ionicons name={item.icon} size={20} color={active ? colors.primary : colors.muted} />
+              <View style={[styles.iconBox, active && styles.iconBoxActive]}>
+                <Ionicons
+                  name={item.icon}
+                  size={20}
+                  color={active ? colors.surface : colors.muted}
+                />
+              </View>
               <Text style={[styles.label, active && styles.labelActive]}>{item.label}</Text>
             </Pressable>
           </Link>
@@ -57,8 +63,18 @@ const styles = StyleSheet.create({
   item: {
     flex: 1,
     alignItems: 'center',
-    gap: 2,
+    gap: 3,
     paddingVertical: spacing.xs,
+  },
+  iconBox: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconBoxActive: {
+    backgroundColor: colors.primary,
   },
   kasir: {
     width: 46,

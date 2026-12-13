@@ -49,6 +49,6 @@ export const layout = {
   mobileHeader: 56,
   bottomNav: 56,
   contentPadding: 24,
-  mobilePadding: 16,
+  mobilePadding: 24,
   contentMaxWidth: 1180,
 } as const;

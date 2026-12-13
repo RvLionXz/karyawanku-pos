@@ -3,12 +3,13 @@ import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-n
 import { colors, fonts, layout, spacing } from '@/constants/theme';
 
 type ScreenProps = {
-  title: string;
+  title?: string;
   subtitle?: string;
+  header?: ReactNode;
   children?: ReactNode;
 };
 
-export function Screen({ title, subtitle, children }: ScreenProps) {
+export function Screen({ title, subtitle, header, children }: ScreenProps) {
   const { width } = useWindowDimensions();
   const horizontal = width < layout.tabletBreakpoint ? layout.mobilePadding : layout.contentPadding;
 
@@ -18,8 +19,12 @@ export function Screen({ title, subtitle, children }: ScreenProps) {
       contentContainerStyle={[styles.content, { paddingHorizontal: horizontal }]}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.title}>{title}</Text>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+      {header ?? (
+        <>
+          {title ? <Text style={styles.title}>{title}</Text> : null}
+          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        </>
+      )}
       {children ? <View style={styles.body}>{children}</View> : null}
     </ScrollView>
   );

@@ -15,6 +15,7 @@ type FieldProps = {
   onChangeText: (value: string) => void;
   placeholder?: string;
   helper?: string;
+  prefix?: string;
   error?: string | null;
   secureTextEntry?: boolean;
   editable?: boolean;
@@ -31,6 +32,7 @@ export function Field({
   onChangeText,
   placeholder,
   helper,
+  prefix,
   error,
   secureTextEntry = false,
   editable = true,
@@ -47,6 +49,7 @@ export function Field({
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
       <View style={[styles.inputWrap, focused && styles.inputFocused, error ? styles.inputError : null]}>
+        {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
         <TextInput
           value={value}
           onChangeText={onChangeText}
@@ -61,7 +64,11 @@ export function Field({
           onSubmitEditing={onSubmitEditing}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          style={[styles.input, secureTextEntry && styles.inputWithAction]}
+          style={[
+            styles.input,
+            prefix ? styles.inputWithPrefix : null,
+            secureTextEntry && styles.inputWithAction,
+          ]}
         />
         {secureTextEntry ? (
           <Pressable
@@ -110,6 +117,16 @@ const styles = StyleSheet.create({
   },
   inputWithAction: {
     paddingRight: 64,
+  },
+  prefix: {
+    position: 'absolute',
+    left: spacing.md + 2,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.ink,
+  },
+  inputWithPrefix: {
+    paddingLeft: spacing.md + 22,
   },
   action: {
     position: 'absolute',

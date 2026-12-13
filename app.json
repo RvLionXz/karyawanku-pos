@@ -33,7 +33,13 @@
           "backgroundColor": "#FFFFFF"
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan Karyawanku memilih foto produk."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

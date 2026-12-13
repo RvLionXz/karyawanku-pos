@@ -48,26 +48,28 @@ export function Sidebar() {
         })}
       </View>
 
-      <View style={styles.footer}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initial}</Text>
-        </View>
-        <View style={styles.account}>
-          <Text style={styles.accountName} numberOfLines={1}>
-            {account}
-          </Text>
-          <Text style={styles.accountRole}>Pemilik</Text>
+      <View style={styles.bottom}>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.signOut}
+          onPress={() => void signOut()}
+        >
+          <Ionicons name="log-out-outline" size={18} color={colors.muted} />
+          <Text style={styles.signOutLabel}>Keluar</Text>
+        </Pressable>
+
+        <View style={styles.profile}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{initial}</Text>
+          </View>
+          <View style={styles.account}>
+            <Text style={styles.accountName} numberOfLines={1}>
+              {account}
+            </Text>
+            <Text style={styles.accountRole}>Pemilik</Text>
+          </View>
         </View>
       </View>
-
-      <Pressable
-        accessibilityRole="button"
-        style={styles.signOut}
-        onPress={() => void signOut()}
-      >
-        <Ionicons name="log-out-outline" size={18} color={colors.muted} />
-        <Text style={styles.signOutLabel}>Keluar</Text>
-      </Pressable>
     </View>
   );
 }
@@ -127,14 +129,19 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semiBold,
     color: colors.primary,
   },
-  footer: {
+  bottom: {
     marginTop: 'auto',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.xs,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingTop: spacing.lg,
+  },
+  profile: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
   },
   avatar: {
     width: 34,
