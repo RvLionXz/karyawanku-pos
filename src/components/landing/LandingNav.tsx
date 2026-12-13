@@ -104,13 +104,14 @@ export function LandingNav({ authed, scrolled, onNavigate, onStart, onSignIn }: 
           ) : null}
           <View style={styles.actions}>
             {desktop ? (
-              <Pressable onPress={authed ? onStart : onSignIn}>
+              <Pressable accessibilityRole="button" onPress={authed ? onStart : onSignIn}>
                 <Animated.Text style={[styles.signIn, { color: signInColor }]}>
                   {authed ? 'Buka Aplikasi' : 'Masuk'}
                 </Animated.Text>
               </Pressable>
             ) : null}
             <AnimatedPressable
+              accessibilityRole="button"
               onPress={authed ? onStart : desktop ? onStart : onSignIn}
               onHoverIn={() => springTo(1)}
               onHoverOut={() => springTo(0)}

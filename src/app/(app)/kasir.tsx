@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Button } from '@/components/ui/Button';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { FullScreenModal } from '@/components/ui/FullScreenModal';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { useCatalog } from '@/features/products/use-catalog';
@@ -89,8 +90,10 @@ export default function KasirScreen() {
       <>
         <View style={styles.desktopRow}>
           <ScrollView style={styles.flex} contentContainerStyle={styles.leftContent}>
-            <PageHeader title="Kasir" subtitle="Pilih produk, atur jumlah, lalu bayar." />
-            <View style={styles.catalogGap}>{catalog}</View>
+            <FadeIn>
+              <PageHeader title="Kasir" subtitle="Pilih produk, atur jumlah, lalu bayar." />
+              <View style={styles.catalogGap}>{catalog}</View>
+            </FadeIn>
           </ScrollView>
           <View style={styles.right}>
             <CartPanel cart={cart} onCheckout={() => setCheckoutOpen(true)} />
@@ -116,8 +119,10 @@ export default function KasirScreen() {
     <>
       <View style={styles.flex}>
         <ScrollView style={styles.flex} contentContainerStyle={styles.mobileContent}>
-          <PageHeader title="Kasir" subtitle="Pilih produk, atur jumlah, lalu bayar." />
-          <View style={styles.catalogGap}>{catalog}</View>
+          <FadeIn>
+            <PageHeader title="Kasir" subtitle="Pilih produk, atur jumlah, lalu bayar." />
+            <View style={styles.catalogGap}>{catalog}</View>
+          </FadeIn>
         </ScrollView>
 
         {cart.totals.itemCount > 0 ? (

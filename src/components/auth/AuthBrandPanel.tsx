@@ -1,9 +1,10 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { colors, fonts, spacing } from '@/constants/theme';
 
 export function AuthBrandPanel() {
   return (
-    <View style={styles.panel}>
+    <FadeIn style={styles.panel} y={0} duration={420}>
       <View style={styles.decoTop} />
       <View style={styles.decoBottom} />
 
@@ -23,7 +24,7 @@ export function AuthBrandPanel() {
       <View style={styles.spacerBottom} />
 
       <Text style={styles.foot}>POS sederhana untuk warung.</Text>
-    </View>
+    </FadeIn>
   );
 }
 

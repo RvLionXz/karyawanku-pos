@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { colors, fonts, layout, spacing } from '@/constants/theme';
+import { FadeIn } from '@/components/ui/FadeIn';
 
 type ScreenProps = {
   title?: string;
@@ -19,13 +20,15 @@ export function Screen({ title, subtitle, header, children }: ScreenProps) {
       contentContainerStyle={[styles.content, { paddingHorizontal: horizontal }]}
       keyboardShouldPersistTaps="handled"
     >
-      {header ?? (
-        <>
-          {title ? <Text style={styles.title}>{title}</Text> : null}
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        </>
-      )}
-      {children ? <View style={styles.body}>{children}</View> : null}
+      <FadeIn>
+        {header ?? (
+          <>
+            {title ? <Text style={styles.title}>{title}</Text> : null}
+            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          </>
+        )}
+        {children ? <View style={styles.body}>{children}</View> : null}
+      </FadeIn>
     </ScrollView>
   );
 }

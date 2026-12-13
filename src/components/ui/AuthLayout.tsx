@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthBrandPanel } from '@/components/auth/AuthBrandPanel';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { FormMessage } from '@/components/ui/FormMessage';
 import { colors, fonts, layout, spacing } from '@/constants/theme';
 
@@ -49,7 +50,9 @@ export function AuthLayout({ title, subtitle, children, footer, notice, onBack }
         <AuthBrandPanel />
         <View style={styles.formSide}>
           <ScrollView contentContainerStyle={styles.formScroll} keyboardShouldPersistTaps="handled">
-            <View style={styles.formColumn}>{content}</View>
+            <View style={styles.formColumn}>
+              <FadeIn y={14}>{content}</FadeIn>
+            </View>
           </ScrollView>
         </View>
       </View>
@@ -81,7 +84,7 @@ export function AuthLayout({ title, subtitle, children, footer, notice, onBack }
               />
             )}
             <View style={[styles.mobileColumn, onBack ? styles.mobileColumnBack : null]}>
-              {content}
+              <FadeIn y={14}>{content}</FadeIn>
             </View>
           </View>
         </ScrollView>

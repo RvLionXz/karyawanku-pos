@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { colors, fonts, layout, radius, spacing } from '@/constants/theme';
 
 type SubPageProps = {
@@ -36,7 +37,7 @@ export function SubPage({ title, subtitle, onBack, children, footer }: SubPagePr
         contentContainerStyle={[styles.body, { paddingHorizontal: horizontal }]}
         keyboardShouldPersistTaps="handled"
       >
-        {children}
+        <FadeIn>{children}</FadeIn>
       </ScrollView>
       {footer ? (
         <View style={[styles.footer, { paddingHorizontal: horizontal }]}>{footer}</View>
