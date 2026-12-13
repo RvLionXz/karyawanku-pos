@@ -1,49 +1,49 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/ui/Button';
+import { FormMessage } from '@/components/ui/FormMessage';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { Screen } from '@/components/ui/Screen';
-import { colors, fonts, radius, spacing } from '@/constants/theme';
-import { useAuth } from '@/features/auth/auth-context';
+import { colors, fonts, spacing } from '@/constants/theme';
+import { PengaturanForm } from '@/features/settings/pengaturan-form';
+import { useBusiness } from '@/features/settings/use-business';
 
 export default function PengaturanScreen() {
-  const { session, signOut } = useAuth();
+  const { business, loading, error, reload } = useBusiness();
 
-  return (
-    <Screen title="Pengaturan" subtitle="Profil warung dan metode pembayaran.">
-      <View style={styles.account}>
-        <View style={styles.info}>
-          <Text style={styles.label}>Akun</Text>
-          <Text style={styles.email}>{session?.user.email ?? '—'}</Text>
+  if (loading) {
+    return (
+      <Screen header={<PageHeader title="Pengaturan" subtitle="Profil warung dan metode pembayaran." />}>
+        <View style={styles.state}>
+          <ActivityIndicator color={colors.primary} />
+          <Text style={styles.stateText}>Memuat pengaturan…</Text>
         </View>
-        <Button label="Keluar" variant="danger" onPress={() => void signOut()} />
-      </View>
-    </Screen>
-  );
+      </Screen>
+    );
+  }
+
+  if (error || !business) {
+    return (
+      <Screen header={<PageHeader title="Pengaturan" subtitle="Profil warung dan metode pembayaran." />}>
+        <View style={styles.state}>
+          <FormMessage tone="error">{error ?? 'Bisnis tidak ditemukan.'}</FormMessage>
+          <Button label="Coba lagi" variant="secondary" onPress={() => void reload()} />
+        </View>
+      </Screen>
+    );
+  }
+
+  return <PengaturanForm key={business.id} business={business} />;
 }
 
 const styles = StyleSheet.create({
-  account: {
-    flexDirection: 'row',
+  state: {
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.lg,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    padding: spacing.lg,
+    gap: spacing.md,
+    paddingVertical: spacing.xxxl,
   },
-  info: {
-    flexShrink: 1,
-    gap: 2,
-  },
-  label: {
-    fontFamily: fonts.medium,
-    fontSize: 12,
+  stateText: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
     color: colors.muted,
-  },
-  email: {
-    fontFamily: fonts.medium,
-    fontSize: 14,
-    color: colors.ink,
   },
 });

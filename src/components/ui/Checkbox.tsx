@@ -4,11 +4,12 @@ import { colors, fonts, radius, spacing } from '@/constants/theme';
 
 type CheckboxProps = {
   label: string;
+  description?: string;
   value: boolean;
   onChange: (value: boolean) => void;
 };
 
-export function Checkbox({ label, value, onChange }: CheckboxProps) {
+export function Checkbox({ label, description, value, onChange }: CheckboxProps) {
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -19,7 +20,10 @@ export function Checkbox({ label, value, onChange }: CheckboxProps) {
       <View style={[styles.box, value && styles.boxChecked]}>
         {value ? <Ionicons name="checkmark" size={14} color={colors.surface} /> : null}
       </View>
-      <Text style={styles.label}>{label}</Text>
+      <View style={styles.text}>
+        <Text style={styles.label}>{label}</Text>
+        {description ? <Text style={styles.description}>{description}</Text> : null}
+      </View>
     </Pressable>
   );
 }
@@ -28,11 +32,11 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.md,
   },
   box: {
-    width: 20,
-    height: 20,
+    width: 22,
+    height: 22,
     borderRadius: radius.sm - 2,
     borderWidth: 1.5,
     borderColor: colors.border,
@@ -44,9 +48,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     borderColor: colors.primary,
   },
+  text: {
+    flex: 1,
+    minWidth: 0,
+    gap: 1,
+  },
   label: {
-    fontFamily: fonts.regular,
-    fontSize: 13,
+    fontFamily: fonts.medium,
+    fontSize: 14,
     color: colors.ink,
+  },
+  description: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.muted,
   },
 });
