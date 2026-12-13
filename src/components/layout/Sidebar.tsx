@@ -60,7 +60,11 @@ export function Sidebar() {
         </View>
       </View>
 
-      <Pressable style={styles.signOut} onPress={() => void signOut()}>
+      <Pressable
+        accessibilityRole="button"
+        style={styles.signOut}
+        onPress={() => void signOut()}
+      >
         <Ionicons name="log-out-outline" size={18} color={colors.muted} />
         <Text style={styles.signOutLabel}>Keluar</Text>
       </Pressable>

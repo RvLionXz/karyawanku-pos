@@ -1,24 +1,24 @@
-import { Link, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AuthFooter } from '@/components/auth/AuthFooter';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
-import { colors, fonts } from '@/constants/theme';
+import { FormMessage } from '@/components/ui/FormMessage';
 import { useAuth } from '@/features/auth/auth-context';
+import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function DaftarScreen() {
   const router = useRouter();
   const { signUp, configured } = useAuth();
+  const { loading, error, setError, run } = useAuthAction();
   const [businessName, setBusinessName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (!businessName || !email || !password) {
       setError('Semua kolom wajib diisi.');
       return;
@@ -29,11 +29,9 @@ export default function DaftarScreen() {
       return;
     }
 
-    setError(null);
     setInfo(null);
-    setLoading(true);
 
-    try {
+    void run(async () => {
       const { needsEmailConfirmation } = await signUp({
         businessName: businessName.trim(),
         email: email.trim(),
@@ -45,11 +43,7 @@ export default function DaftarScreen() {
       } else {
         router.replace('/kasir');
       }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal mendaftar. Coba lagi.');
-    } finally {
-      setLoading(false);
-    }
+    });
   }
 
   return (
@@ -57,17 +51,10 @@ export default function DaftarScreen() {
       title="Buat akun"
       subtitle="Siapkan warungmu dalam satu menit."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
-      footer={
-        <View style={styles.inline}>
-          <Text style={styles.muted}>Sudah punya akun? </Text>
-          <Link href="/masuk" style={styles.link}>
-            Masuk
-          </Link>
-        </View>
-      }
+      footer={<AuthFooter prompt="Sudah punya akun?" linkLabel="Masuk" href="/masuk" />}
     >
       <Field
-        label="Nama warung *"
+        label="Nama warung"
         value={businessName}
         onChangeText={setBusinessName}
         placeholder="Nama warung"
@@ -76,7 +63,7 @@ export default function DaftarScreen() {
         helper="Tampil di struk dan laporan."
       />
       <Field
-        label="Email *"
+        label="Email"
         value={email}
         onChangeText={setEmail}
         placeholder="nama@email.com"
@@ -84,7 +71,7 @@ export default function DaftarScreen() {
         autoComplete="email"
       />
       <Field
-        label="Kata sandi *"
+        label="Kata sandi"
         value={password}
         onChangeText={setPassword}
         placeholder="Minimal 8 karakter"
@@ -94,8 +81,8 @@ export default function DaftarScreen() {
         returnKeyType="go"
         onSubmitEditing={handleSubmit}
       />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      {info ? <Text style={styles.info}>{info}</Text> : null}
+      {error ? <FormMessage tone="error">{error}</FormMessage> : null}
+      {info ? <FormMessage tone="info">{info}</FormMessage> : null}
       <Button
         label="Daftar"
         onPress={handleSubmit}
@@ -106,31 +93,3 @@ export default function DaftarScreen() {
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  inline: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  muted: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.muted,
-  },
-  link: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  error: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.danger,
-  },
-  info: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.primary,
-  },
-});

@@ -1,22 +1,22 @@
-import { Link, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AuthFooter } from '@/components/auth/AuthFooter';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
-import { colors, fonts } from '@/constants/theme';
+import { FormMessage } from '@/components/ui/FormMessage';
 import { useAuth } from '@/features/auth/auth-context';
+import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function AturSandiScreen() {
   const router = useRouter();
   const { updatePassword, configured } = useAuth();
+  const { loading, error, setError, run } = useAuthAction();
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (password.length < 8) {
       setError('Kata sandi minimal 8 karakter.');
       return;
@@ -27,17 +27,10 @@ export default function AturSandiScreen() {
       return;
     }
 
-    setError(null);
-    setLoading(true);
-
-    try {
+    void run(async () => {
       await updatePassword(password);
       router.replace('/masuk');
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal menyimpan sandi. Coba lagi.');
-    } finally {
-      setLoading(false);
-    }
+    });
   }
 
   return (
@@ -45,16 +38,10 @@ export default function AturSandiScreen() {
       title="Atur sandi baru"
       subtitle="Buat sandi baru minimal 8 karakter."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
-      footer={
-        <View style={styles.footer}>
-          <Link href="/masuk" style={styles.link}>
-            Kembali ke masuk
-          </Link>
-        </View>
-      }
+      footer={<AuthFooter linkLabel="Kembali ke masuk" href="/masuk" />}
     >
       <Field
-        label="Kata sandi baru *"
+        label="Kata sandi baru"
         value={password}
         onChangeText={setPassword}
         placeholder="Minimal 8 karakter"
@@ -63,7 +50,7 @@ export default function AturSandiScreen() {
         helper="Minimal 8 karakter."
       />
       <Field
-        label="Konfirmasi sandi *"
+        label="Konfirmasi sandi"
         value={confirmation}
         onChangeText={setConfirmation}
         placeholder="Ulangi sandi baru"
@@ -72,7 +59,7 @@ export default function AturSandiScreen() {
         returnKeyType="go"
         onSubmitEditing={handleSubmit}
       />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? <FormMessage tone="error">{error}</FormMessage> : null}
       <Button
         label="Simpan sandi"
         onPress={handleSubmit}
@@ -83,19 +70,3 @@ export default function AturSandiScreen() {
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  footer: {
-    alignItems: 'center',
-  },
-  link: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  error: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.danger,
-  },
-});

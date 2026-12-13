@@ -1,38 +1,33 @@
-import { Link, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { AuthFooter } from '@/components/auth/AuthFooter';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
-import { colors, fonts, spacing } from '@/constants/theme';
+import { FormMessage } from '@/components/ui/FormMessage';
+import { TextLink } from '@/components/ui/TextLink';
 import { useAuth } from '@/features/auth/auth-context';
+import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function MasukScreen() {
   const router = useRouter();
   const { signIn, configured } = useAuth();
+  const { loading, error, setError, run } = useAuthAction();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (!email || !password) {
       setError('Email dan kata sandi wajib diisi.');
       return;
     }
 
-    setError(null);
-    setLoading(true);
-
-    try {
+    void run(async () => {
       await signIn(email.trim(), password);
       router.replace('/kasir');
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal masuk. Coba lagi.');
-    } finally {
-      setLoading(false);
-    }
+    });
   }
 
   return (
@@ -40,19 +35,7 @@ export default function MasukScreen() {
       title="Masuk"
       subtitle="Kelola warungmu dari satu tempat."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
-      footer={
-        <View style={styles.footer}>
-          <Link href="/lupa-sandi" style={styles.link}>
-            Lupa sandi?
-          </Link>
-          <View style={styles.inline}>
-            <Text style={styles.muted}>Belum punya akun? </Text>
-            <Link href="/daftar" style={styles.link}>
-              Daftar
-            </Link>
-          </View>
-        </View>
-      }
+      footer={<AuthFooter prompt="Belum punya akun?" linkLabel="Daftar" href="/daftar" />}
     >
       <Field
         label="Email"
@@ -72,7 +55,10 @@ export default function MasukScreen() {
         returnKeyType="go"
         onSubmitEditing={handleSubmit}
       />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View style={styles.forgot}>
+        <TextLink href="/lupa-sandi">Lupa sandi?</TextLink>
+      </View>
+      {error ? <FormMessage tone="error">{error}</FormMessage> : null}
       <Button
         label="Masuk"
         onPress={handleSubmit}
@@ -85,27 +71,8 @@ export default function MasukScreen() {
 }
 
 const styles = StyleSheet.create({
-  footer: {
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  inline: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  muted: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.muted,
-  },
-  link: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  error: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.danger,
+  forgot: {
+    alignItems: 'flex-end',
+    marginTop: -8,
   },
 });

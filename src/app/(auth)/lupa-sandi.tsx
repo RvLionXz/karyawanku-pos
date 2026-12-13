@@ -1,37 +1,29 @@
-import { Link } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AuthFooter } from '@/components/auth/AuthFooter';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
-import { colors, fonts, spacing } from '@/constants/theme';
+import { FormMessage } from '@/components/ui/FormMessage';
 import { useAuth } from '@/features/auth/auth-context';
+import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function LupaSandiScreen() {
   const { resetPassword, configured } = useAuth();
+  const { loading, error, setError, run } = useAuthAction();
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (!email) {
       setError('Email wajib diisi.');
       return;
     }
 
-    setError(null);
-    setLoading(true);
-
-    try {
+    void run(async () => {
       await resetPassword(email.trim());
       setSent(true);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal mengirim tautan. Coba lagi.');
-    } finally {
-      setLoading(false);
-    }
+    });
   }
 
   return (
@@ -40,12 +32,11 @@ export default function LupaSandiScreen() {
       subtitle="Masukkan email, kami kirim tautan untuk atur ulang."
       notice={configured ? null : SUPABASE_SETUP_NOTICE}
       footer={
-        <View style={styles.footer}>
-          <Link href="/masuk" style={styles.link}>
-            Kembali ke masuk
-          </Link>
-          <Text style={styles.note}>Tautan berlaku 30 menit.</Text>
-        </View>
+        <AuthFooter
+          linkLabel="Kembali ke masuk"
+          href="/masuk"
+          note="Tautan berlaku 30 menit."
+        />
       }
     >
       <Field
@@ -59,9 +50,9 @@ export default function LupaSandiScreen() {
         returnKeyType="send"
         onSubmitEditing={handleSubmit}
       />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? <FormMessage tone="error">{error}</FormMessage> : null}
       {sent ? (
-        <Text style={styles.info}>Tautan sudah dikirim. Cek kotak masuk email kamu.</Text>
+        <FormMessage tone="info">Tautan sudah dikirim. Cek kotak masuk email kamu.</FormMessage>
       ) : (
         <Button
           label="Kirim tautan"
@@ -74,30 +65,3 @@ export default function LupaSandiScreen() {
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  footer: {
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  link: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  note: {
-    fontFamily: fonts.regular,
-    fontSize: 11,
-    color: colors.muted,
-  },
-  error: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.danger,
-  },
-  info: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.primary,
-  },
-});

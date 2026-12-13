@@ -6,9 +6,13 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
-import { colors, fonts, radius, spacing } from '@/constants/theme';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AuthBrandPanel } from '@/components/auth/AuthBrandPanel';
+import { FormMessage } from '@/components/ui/FormMessage';
+import { colors, fonts, layout, spacing } from '@/constants/theme';
 
 type AuthLayoutProps = {
   title: string;
@@ -19,30 +23,52 @@ type AuthLayoutProps = {
 };
 
 export function AuthLayout({ title, subtitle, children, footer, notice }: AuthLayoutProps) {
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= layout.desktopBreakpoint;
+
+  const content = (
+    <>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.subtitle}>{subtitle}</Text>
+      {notice ? (
+        <View style={styles.notice}>
+          <FormMessage tone="warning">{notice}</FormMessage>
+        </View>
+      ) : null}
+      <View style={styles.form}>{children}</View>
+      {footer ? <View style={styles.footer}>{footer}</View> : null}
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <View style={styles.split}>
+        <AuthBrandPanel />
+        <View style={styles.formSide}>
+          <ScrollView contentContainerStyle={styles.formScroll} keyboardShouldPersistTaps="handled">
+            <View style={styles.formColumn}>{content}</View>
+          </ScrollView>
+        </View>
+      </View>
+    );
+  }
+
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <View style={styles.card}>
+    <SafeAreaView style={styles.mobilePage} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView contentContainerStyle={styles.mobileScroll} keyboardShouldPersistTaps="handled">
           <Image
             source={require('../../../assets/brand/logo-color.png')}
             style={styles.logo}
             resizeMode="contain"
           />
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.subtitle}>{subtitle}</Text>
-          {notice ? (
-            <View style={styles.notice}>
-              <Text style={styles.noticeText}>{notice}</Text>
-            </View>
-          ) : null}
-          <View style={styles.form}>{children}</View>
-          {footer ? <View style={styles.footer}>{footer}</View> : null}
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+          <View style={styles.mobileColumn}>{content}</View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
@@ -50,30 +76,44 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
-  container: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.xl,
-    backgroundColor: colors.bg,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 440,
+  split: {
+    flex: 1,
+    flexDirection: 'row',
     backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.xxl,
+  },
+  formSide: {
+    flex: 1,
+    backgroundColor: colors.surface,
+  },
+  formScroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    padding: 48,
+  },
+  formColumn: {
+    width: '100%',
+    maxWidth: 400,
+    alignSelf: 'center',
+  },
+  mobilePage: {
+    flex: 1,
+    backgroundColor: colors.surface,
+  },
+  mobileScroll: {
+    flexGrow: 1,
+    padding: spacing.xl,
+    paddingTop: spacing.xxxl,
   },
   logo: {
-    height: 30,
-    width: 124,
+    width: 133,
+    height: 32,
+  },
+  mobileColumn: {
+    marginTop: spacing.xxxl + spacing.sm,
   },
   title: {
-    marginTop: spacing.xl,
     fontFamily: fonts.semiBold,
-    fontSize: 26,
+    fontSize: 28,
     color: colors.ink,
   },
   subtitle: {
@@ -84,21 +124,12 @@ const styles = StyleSheet.create({
   },
   notice: {
     marginTop: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.lowBg,
-    padding: spacing.md,
-  },
-  noticeText: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.lowText,
   },
   form: {
     marginTop: spacing.xl,
-    gap: spacing.lg,
+    gap: spacing.xl,
   },
   footer: {
     marginTop: spacing.xl,
-    gap: spacing.sm,
   },
 });
