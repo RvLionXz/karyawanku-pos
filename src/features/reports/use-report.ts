@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getReportSummary, type ReportSummary } from '@/lib/repositories/reports';
-import { rangeFor, type ReportPeriod } from '@/features/reports/period';
+import { rangeFor, type DateRange, type ReportPeriod } from '@/features/reports/period';
 
 export type ReportState = {
   summary: ReportSummary | null;
@@ -9,14 +9,21 @@ export type ReportState = {
   reload: () => Promise<void>;
 };
 
-export function useReport(period: ReportPeriod): ReportState {
+export function useReport(period: ReportPeriod, custom?: DateRange): ReportState {
   const [summary, setSummary] = useState<ReportSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const fromTime = custom?.from.getTime() ?? 0;
+  const toTime = custom?.to.getTime() ?? 0;
+
   const load = useCallback(async () => {
     try {
-      const next = await getReportSummary(rangeFor(period));
+      const range = rangeFor(
+        period,
+        custom ? { from: new Date(fromTime), to: new Date(toTime) } : undefined,
+      );
+      const next = await getReportSummary(range);
       setSummary(next);
       setError(null);
     } catch (cause) {
@@ -24,7 +31,8 @@ export function useReport(period: ReportPeriod): ReportState {
     } finally {
       setLoading(false);
     }
-  }, [period]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [period, fromTime, toTime]);
 
   const reload = useCallback(async () => {
     setLoading(true);

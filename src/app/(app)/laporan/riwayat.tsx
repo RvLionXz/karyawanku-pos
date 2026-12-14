@@ -19,9 +19,12 @@ import { OrderMobileRow, OrderTableHeader, OrderTableRow } from '@/features/repo
 import {
   PERIOD_OPTIONS,
   STATUS_OPTIONS,
+  defaultCustomRange,
   periodTitle,
+  type DateRange,
   type ReportPeriod,
 } from '@/features/reports/period';
+import { DateRangeFields } from '@/features/reports/date-range-fields';
 import { useReportOrders } from '@/features/reports/use-orders';
 
 const PAGE_SIZE = 10;
@@ -32,11 +35,12 @@ export default function RiwayatTransaksiScreen() {
   const isMobile = width < layout.tabletBreakpoint;
 
   const [period, setPeriod] = useState<ReportPeriod>('month');
+  const [custom, setCustom] = useState<DateRange>(defaultCustomRange);
   const [status, setStatus] = useState('all');
   const [page, setPage] = useState(0);
   const [detailId, setDetailId] = useState<string | null>(null);
 
-  const state = useReportOrders(period);
+  const state = useReportOrders(period, custom);
   const filtered =
     status === 'all' ? state.orders : state.orders.filter((order) => order.status === status);
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -59,27 +63,38 @@ export default function RiwayatTransaksiScreen() {
   }
 
   const filters = (
-    <View style={[styles.filters, isMobile && styles.filtersMobile]}>
-      <CompactSelect
-        value={period}
-        options={PERIOD_OPTIONS}
-        onChange={(value) => {
-          setPeriod(value as ReportPeriod);
-          setPage(0);
-        }}
-      />
-      <CompactSelect
-        value={status}
-        options={STATUS_OPTIONS}
-        onChange={(value) => {
-          setStatus(value);
-          setPage(0);
-        }}
-      />
+    <View style={styles.filterStack}>
+      <View style={[styles.filters, isMobile && styles.filtersMobile]}>
+        <CompactSelect
+          value={period}
+          options={PERIOD_OPTIONS}
+          onChange={(value) => {
+            setPeriod(value as ReportPeriod);
+            setPage(0);
+          }}
+        />
+        <CompactSelect
+          value={status}
+          options={STATUS_OPTIONS}
+          onChange={(value) => {
+            setStatus(value);
+            setPage(0);
+          }}
+        />
+      </View>
+      {period === 'custom' ? (
+        <DateRangeFields
+          range={custom}
+          onChange={(range) => {
+            setCustom(range);
+            setPage(0);
+          }}
+        />
+      ) : null}
     </View>
   );
 
-  const headline = `${filtered.length} transaksi · ${periodTitle(period)}`;
+  const headline = `${filtered.length} transaksi · ${periodTitle(period, custom)}`;
 
   const content = state.loading ? (
     <View style={styles.state}>
@@ -202,6 +217,9 @@ const styles = StyleSheet.create({
   filters: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.sm,
+  },
+  filterStack: {
     gap: spacing.sm,
   },
   filtersMobile: {

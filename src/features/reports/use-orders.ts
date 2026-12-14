@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { listOrders } from '@/lib/repositories/orders';
 import type { Order } from '@/types/entities';
-import { rangeFor, type ReportPeriod } from '@/features/reports/period';
+import { rangeFor, type DateRange, type ReportPeriod } from '@/features/reports/period';
 
 export type OrdersState = {
   orders: Order[];
@@ -10,14 +10,20 @@ export type OrdersState = {
   reload: () => Promise<void>;
 };
 
-export function useReportOrders(period: ReportPeriod): OrdersState {
+export function useReportOrders(period: ReportPeriod, custom?: DateRange): OrdersState {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const fromTime = custom?.from.getTime() ?? 0;
+  const toTime = custom?.to.getTime() ?? 0;
+
   const load = useCallback(async () => {
     try {
-      const range = rangeFor(period);
+      const range = rangeFor(
+        period,
+        custom ? { from: new Date(fromTime), to: new Date(toTime) } : undefined,
+      );
       const next = await listOrders({ from: range.from, to: range.to, limit: 200 });
       setOrders(next);
       setError(null);
@@ -26,7 +32,8 @@ export function useReportOrders(period: ReportPeriod): OrdersState {
     } finally {
       setLoading(false);
     }
-  }, [period]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [period, fromTime, toTime]);
 
   const reload = useCallback(async () => {
     setLoading(true);

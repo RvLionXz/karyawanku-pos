@@ -10,10 +10,11 @@ import { Screen } from '@/components/ui/Screen';
 import { colors, fonts, layout, radius, spacing } from '@/constants/theme';
 import { formatRupiah } from '@/lib/format';
 import { BestSellerChart } from '@/features/reports/bar-chart';
+import { DateRangeFields } from '@/features/reports/date-range-fields';
 import { OrderDetailDialog } from '@/features/reports/order-detail-dialog';
 import { OrderTableHeader, OrderTableRow } from '@/features/reports/order-rows';
 import { PaymentBreakdown } from '@/features/reports/payment-breakdown';
-import { PERIOD_OPTIONS, periodTitle, type ReportPeriod } from '@/features/reports/period';
+import { PERIOD_OPTIONS, defaultCustomRange, periodScope, periodTitle, type DateRange, type ReportPeriod } from '@/features/reports/period';
 import { ReportCard } from '@/features/reports/report-card';
 import { StatCard } from '@/features/reports/stat-card';
 import { useReport } from '@/features/reports/use-report';
@@ -25,14 +26,15 @@ export default function LaporanScreen() {
   const isMobile = width < layout.tabletBreakpoint;
 
   const [period, setPeriod] = useState<ReportPeriod>('month');
+  const [custom, setCustom] = useState<DateRange>(defaultCustomRange);
   const [detailId, setDetailId] = useState<string | null>(null);
 
-  const report = useReport(period);
-  const orders = useReportOrders(period);
+  const report = useReport(period, custom);
+  const orders = useReportOrders(period, custom);
 
   const summary = report.summary;
-  const month = periodTitle(period);
-  const scope = period === 'today' ? 'hari ini' : 'bulan ini';
+  const month = periodTitle(period, custom);
+  const scope = periodScope(period);
 
   function goRiwayat() {
     router.push('/laporan/riwayat');
@@ -50,6 +52,9 @@ export default function LaporanScreen() {
       onChange={(value) => setPeriod(value as ReportPeriod)}
     />
   );
+
+  const customFields =
+    period === 'custom' ? <DateRangeFields range={custom} onChange={setCustom} /> : null;
 
   if (report.loading && !summary) {
     return (
@@ -76,6 +81,7 @@ export default function LaporanScreen() {
   if (isMobile) {
     return (
       <Screen header={<PageHeader title="Laporan" subtitle={month}>{select}</PageHeader>}>
+        {customFields}
         <StatCard
           filled
           label="Omzet"
@@ -131,6 +137,7 @@ export default function LaporanScreen() {
         </PageHeader>
       }
     >
+      {customFields}
       <View style={styles.statRow}>
         <StatCard
           filled
