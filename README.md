@@ -3,7 +3,7 @@
 **POS (point of sale) ringan untuk warung & UMKM F&B.** Transaksi cepat, stok otomatis, multi-metode bayar, dan laporan penjualan — satu aplikasi untuk web dan Android.
 
 [![Web](https://img.shields.io/badge/web-karyawanku.web.id-6D28D9)](https://karyawanku.web.id)
-[![Android](https://img.shields.io/badge/android-APK%20v1.0.0-3DDC84)](https://github.com/RvLionXz/karyawanku-pos/releases/latest)
+[![Android](https://img.shields.io/badge/android-APK%20v1.2.0-3DDC84)](https://github.com/RvLionXz/karyawanku-pos/releases/latest)
 [![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo)](https://expo.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth%20%2B%20Storage-3ECF8E?logo=supabase)](https://supabase.com)
@@ -140,7 +140,8 @@ Domain produksi: `karyawanku.web.id` (+ `www`).
 Workflow [`android.yml`](.github/workflows/android.yml) dijalankan manual (**Actions → Android APK → Run workflow**):
 
 - `expo prebuild` → `gradlew assembleRelease` dengan **arm64-v8a saja**, native lib dikompres, R8 + shrink resources
-- Output: artifact `karyawanku-apk` (`app-release.apk`, ~19 MB)
+- Output: artifact `karyawanku-apk` (`app-release.apk`, ~16 MB)
+- Versi terpasang: `version`/`versionCode` di [`app.json`](app.json) — naikkan setiap rilis (rilis terbaru **v1.2.0**, `versionCode` 3)
 - Repo secrets: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`
 
 APK rilis memakai **debug keystore** dari template Expo — cocok untuk demo/uji internal, **bukan** untuk Play Store (perlu keystore produksi).
@@ -197,7 +198,7 @@ Belum ada unit/E2E otomatis; verifikasi saat ini manual:
 - [x] Auth + RLS + routing guard
 - [x] CRUD produk & kategori (dengan foto)
 - [x] Kasir + checkout/void/stok atomik
-- [x] Laporan + riwayat transaksi
+- [x] Laporan + riwayat transaksi (filter hari/minggu/bulan/rentang tanggal)
 - [x] Landing page publik & branding
 - [x] Masuk dengan Google (web & Android)
 - [x] Deploy web (Vercel) + build APK (CI)

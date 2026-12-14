@@ -2,7 +2,7 @@
   "expo": {
     "name": "Karyawanku",
     "slug": "karyawanku",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "karyawanku",
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "id.web.karyawanku",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#5830B8",
         "foregroundImage": "./assets/android-icon-foreground.png",
