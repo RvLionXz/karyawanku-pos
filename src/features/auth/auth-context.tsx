@@ -65,6 +65,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !session || typeof window === 'undefined') return;
+    if (!window.location.hash) return;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, [session]);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       session,
