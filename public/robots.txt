@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Area aplikasi (butuh login) — jangan diindeks
+Disallow: /kasir
+Disallow: /produk
+Disallow: /stok
+Disallow: /laporan
+Disallow: /pengaturan
+
+Sitemap: https://karyawanku.web.id/sitemap.xml
