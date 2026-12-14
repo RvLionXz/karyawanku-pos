@@ -50,6 +50,7 @@ const head = [
   `<meta name="description" content="${DESC}" />`,
   `<meta name="keywords" content="aplikasi kasir, POS, warung, UMKM, laporan penjualan, stok, Karyawanku" />`,
   `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+  `<meta name="google-site-verification" content="sN_46CX9RufiA5Un9zKIeBg5mubnciV7tUEDrAE5gHg" />`,
   `<meta name="theme-color" content="#5830B8" />`,
   `<meta property="og:type" content="website" />`,
   `<meta property="og:site_name" content="Karyawanku POS" />`,
