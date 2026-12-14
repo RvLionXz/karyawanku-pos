@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase/client';
 
 export type SignUpInput = {
@@ -73,19 +75,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error) throw error;
       },
       async signInWithGoogle() {
-        if (Platform.OS !== 'web') {
-          throw new Error('Masuk dengan Google tersedia di versi web.');
+        if (Platform.OS === 'web') {
+          const origin = typeof window !== 'undefined' ? window.location.origin : '';
+          const { error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: `${origin}/kasir`,
+              queryParams: { prompt: 'select_account' },
+            },
+          });
+          if (error) throw error;
+          return;
         }
 
-        const origin = typeof window !== 'undefined' ? window.location.origin : '';
-        const { error } = await supabase.auth.signInWithOAuth({
+        const redirectTo = Linking.createURL('auth/callback');
+        const { data, error } = await supabase.auth.signInWithOAuth({
           provider: 'google',
           options: {
-            redirectTo: `${origin}/kasir`,
+            redirectTo,
+            skipBrowserRedirect: true,
             queryParams: { prompt: 'select_account' },
           },
         });
         if (error) throw error;
+        if (!data.url) throw new Error('URL login Google tidak tersedia.');
+
+        const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+        if (result.type !== 'success') return;
+
+        const fragment = result.url.includes('#') ? result.url.split('#')[1] : '';
+        const params = new URLSearchParams(fragment);
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
+
+        if (!accessToken || !refreshToken) {
+          throw new Error(params.get('error_description') ?? 'Login Google dibatalkan.');
+        }
+
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        if (sessionError) throw sessionError;
       },
       async signUp({ businessName, email, password }) {
         const { data, error } = await supabase.auth.signUp({

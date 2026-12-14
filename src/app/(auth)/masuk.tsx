@@ -33,7 +33,12 @@ export default function MasukScreen() {
   }
 
   function handleGoogle() {
-    void run(() => signInWithGoogle());
+    void run(async () => {
+      await signInWithGoogle();
+      if (Platform.OS !== 'web') {
+        router.replace('/kasir');
+      }
+    });
   }
 
   return (
@@ -72,24 +77,20 @@ export default function MasukScreen() {
         disabled={!configured}
         fullWidth
       />
-      {Platform.OS === 'web' ? (
-        <>
-          <View style={styles.divider}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>atau</Text>
-            <View style={styles.dividerLine} />
-          </View>
-          <Button
-            label="Lanjutkan dengan Google"
-            variant="secondary"
-            icon={<GoogleIcon />}
-            onPress={handleGoogle}
-            loading={loading}
-            disabled={!configured}
-            fullWidth
-          />
-        </>
-      ) : null}
+      <View style={styles.divider}>
+        <View style={styles.dividerLine} />
+        <Text style={styles.dividerText}>atau</Text>
+        <View style={styles.dividerLine} />
+      </View>
+      <Button
+        label="Lanjutkan dengan Google"
+        variant="secondary"
+        icon={<GoogleIcon />}
+        onPress={handleGoogle}
+        loading={loading}
+        disabled={!configured}
+        fullWidth
+      />
     </AuthLayout>
   );
 }

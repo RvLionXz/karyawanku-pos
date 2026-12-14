@@ -27,7 +27,7 @@
 | **Stok** | Stok berkurang otomatis saat terjual, stok masuk, penyesuaian (set jumlah), riwayat pergerakan stok, penanda stok menipis |
 | **Laporan** | Omzet, jumlah transaksi, rata-rata/transaksi, produk terlaris, rekap metode bayar, riwayat transaksi + detail & void |
 | **Pengaturan** | Profil warung (nama, alamat, telepon), footer struk, metode bayar yang diaktifkan |
-| **Auth** | Daftar (otomatis membuat bisnis), masuk, lupa sandi, atur sandi; **masuk dengan Google (web)**; RLS per bisnis |
+| **Auth** | Daftar (otomatis membuat bisnis), masuk, lupa sandi, atur sandi; **masuk dengan Google (web & Android)**; RLS per bisnis |
 | **Landing page** | Halaman publik di `/` (khusus web) dengan animasi scroll, harga, FAQ, CTA |
 
 **Di luar lingkup (disengaja):** multi-role/staf, HPP & margin, pajak, payment gateway, mode offline, buku kas/akuntansi, KDS.
@@ -116,7 +116,7 @@ Tanpa `.env`, aplikasi tetap terbuka dalam mode desain, tetapi auth dan data non
 1. Buat project Supabase, lalu jalankan migrasi berurutan dari `supabase/migrations/` (SQL editor atau `supabase db push`).
 2. **Authentication → URL Configuration:** isi Site URL dengan domain web dan tambahkan redirect `…/**` (apex, www, `localhost:8081`, `localhost:3000`).
 3. Email konfirmasi aktif secara default. Untuk pengujian cepat, nonaktifkan sementara di **Authentication → Sign In / Providers → Email → Confirm email**.
-4. **Google (opsional, web):** buat OAuth Client tipe Web di Google Cloud Console dengan redirect URI `https://<ref>.supabase.co/auth/v1/callback`, lalu tempel Client ID + Secret di **Authentication → Sign In / Providers → Google**. Tambahkan domain app (`https://karyawanku.web.id/**`, `http://localhost:8082/**`) ke Redirect URLs. Selama status Testing, hanya akun test user yang bisa masuk.
+4. **Google (opsional):** buat OAuth Client tipe Web di Google Cloud Console dengan redirect URI `https://<ref>.supabase.co/auth/v1/callback`, lalu tempel Client ID + Secret di **Authentication → Sign In / Providers → Google**. Tambahkan URL app ke Redirect URLs: `https://karyawanku.web.id/**`, `http://localhost:8082/**`, dan `karyawanku://**` (deep link Android). Selama status Testing, hanya akun test user yang bisa masuk.
 5. Bucket Storage `products` (public) dibuat oleh migrasi beserta policy-nya; folder objek per `business_id`.
 
 Env yang dibutuhkan (client-only, aman di-bundle):
@@ -199,7 +199,7 @@ Belum ada unit/E2E otomatis; verifikasi saat ini manual:
 - [x] Kasir + checkout/void/stok atomik
 - [x] Laporan + riwayat transaksi
 - [x] Landing page publik & branding
-- [x] Masuk dengan Google (web) + penautan akun otomatis
+- [x] Masuk dengan Google (web & Android)
 - [x] Deploy web (Vercel) + build APK (CI)
 - [ ] Akun staf/kasir (multi-user, role)
 - [ ] Cetak struk thermal & kirim struk digital

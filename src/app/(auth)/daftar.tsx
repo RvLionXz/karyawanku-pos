@@ -23,7 +23,12 @@ export default function DaftarScreen() {
 
   function handleGoogle() {
     setInfo(null);
-    void run(() => signInWithGoogle());
+    void run(async () => {
+      await signInWithGoogle();
+      if (Platform.OS !== 'web') {
+        router.replace('/kasir');
+      }
+    });
   }
 
   function handleSubmit() {
@@ -98,27 +103,23 @@ export default function DaftarScreen() {
         disabled={!configured}
         fullWidth
       />
-      {Platform.OS === 'web' ? (
-        <>
-          <View style={styles.divider}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>atau</Text>
-            <View style={styles.dividerLine} />
-          </View>
-          <Button
-            label="Daftar dengan Google"
-            variant="secondary"
-            icon={<GoogleIcon />}
-            onPress={handleGoogle}
-            loading={loading}
-            disabled={!configured}
-            fullWidth
-          />
-          <Text style={styles.hint}>
-            Nama warung otomatis “Karyawanku” — ubah di Pengaturan setelah masuk.
-          </Text>
-        </>
-      ) : null}
+      <View style={styles.divider}>
+        <View style={styles.dividerLine} />
+        <Text style={styles.dividerText}>atau</Text>
+        <View style={styles.dividerLine} />
+      </View>
+      <Button
+        label="Daftar dengan Google"
+        variant="secondary"
+        icon={<GoogleIcon />}
+        onPress={handleGoogle}
+        loading={loading}
+        disabled={!configured}
+        fullWidth
+      />
+      <Text style={styles.hint}>
+        Nama warung otomatis “Karyawanku” — ubah di Pengaturan setelah masuk.
+      </Text>
     </AuthLayout>
   );
 }
