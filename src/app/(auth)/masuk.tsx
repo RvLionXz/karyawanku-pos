@@ -1,19 +1,21 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { AuthFooter } from '@/components/auth/AuthFooter';
+import { GoogleIcon } from '@/components/auth/GoogleIcon';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { FormMessage } from '@/components/ui/FormMessage';
 import { TextLink } from '@/components/ui/TextLink';
+import { colors, fonts, spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function MasukScreen() {
   const router = useRouter();
-  const { signIn, configured } = useAuth();
+  const { signIn, signInWithGoogle, configured } = useAuth();
   const { loading, error, setError, run } = useAuthAction();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -28,6 +30,10 @@ export default function MasukScreen() {
       await signIn(email.trim(), password);
       router.replace('/kasir');
     });
+  }
+
+  function handleGoogle() {
+    void run(() => signInWithGoogle());
   }
 
   return (
@@ -66,6 +72,24 @@ export default function MasukScreen() {
         disabled={!configured}
         fullWidth
       />
+      {Platform.OS === 'web' ? (
+        <>
+          <View style={styles.divider}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>atau</Text>
+            <View style={styles.dividerLine} />
+          </View>
+          <Button
+            label="Lanjutkan dengan Google"
+            variant="secondary"
+            icon={<GoogleIcon />}
+            onPress={handleGoogle}
+            loading={loading}
+            disabled={!configured}
+            fullWidth
+          />
+        </>
+      ) : null}
     </AuthLayout>
   );
 }
@@ -73,5 +97,20 @@ export default function MasukScreen() {
 const styles = StyleSheet.create({
   forgot: {
     alignItems: 'flex-end',
+  },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: colors.border,
+  },
+  dividerText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.muted,
   },
 });

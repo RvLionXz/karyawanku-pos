@@ -14,6 +14,7 @@ type AuthContextValue = {
   loading: boolean;
   configured: boolean;
   signIn: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
   signUp: (input: SignUpInput) => Promise<{ needsEmailConfirmation: boolean }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
@@ -69,6 +70,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       configured: isSupabaseConfigured,
       async signIn(email, password) {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      },
+      async signInWithGoogle() {
+        if (Platform.OS !== 'web') {
+          throw new Error('Masuk dengan Google tersedia di versi web.');
+        }
+
+        const origin = typeof window !== 'undefined' ? window.location.origin : '';
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: `${origin}/kasir`,
+            queryParams: { prompt: 'select_account' },
+          },
+        });
         if (error) throw error;
       },
       async signUp({ businessName, email, password }) {

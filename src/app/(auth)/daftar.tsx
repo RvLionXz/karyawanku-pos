@@ -1,22 +1,30 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { AuthFooter } from '@/components/auth/AuthFooter';
+import { GoogleIcon } from '@/components/auth/GoogleIcon';
 import { AuthLayout } from '@/components/ui/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { FormMessage } from '@/components/ui/FormMessage';
+import { colors, fonts, spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { SUPABASE_SETUP_NOTICE } from '@/lib/supabase/client';
 
 export default function DaftarScreen() {
   const router = useRouter();
-  const { signUp, configured } = useAuth();
+  const { signUp, signInWithGoogle, configured } = useAuth();
   const { loading, error, setError, run } = useAuthAction();
   const [businessName, setBusinessName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [info, setInfo] = useState<string | null>(null);
+
+  function handleGoogle() {
+    setInfo(null);
+    void run(() => signInWithGoogle());
+  }
 
   function handleSubmit() {
     if (!businessName || !email || !password) {
@@ -90,6 +98,52 @@ export default function DaftarScreen() {
         disabled={!configured}
         fullWidth
       />
+      {Platform.OS === 'web' ? (
+        <>
+          <View style={styles.divider}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>atau</Text>
+            <View style={styles.dividerLine} />
+          </View>
+          <Button
+            label="Daftar dengan Google"
+            variant="secondary"
+            icon={<GoogleIcon />}
+            onPress={handleGoogle}
+            loading={loading}
+            disabled={!configured}
+            fullWidth
+          />
+          <Text style={styles.hint}>
+            Nama warung otomatis “Karyawanku” — ubah di Pengaturan setelah masuk.
+          </Text>
+        </>
+      ) : null}
     </AuthLayout>
   );
 }
+
+const styles = StyleSheet.create({
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: colors.border,
+  },
+  dividerText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.muted,
+  },
+  hint: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 18,
+    color: colors.muted,
+    textAlign: 'center',
+  },
+});

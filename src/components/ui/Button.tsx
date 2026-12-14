@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { ReactNode } from 'react';
 import { colors, fonts, radius, spacing } from '@/constants/theme';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -10,6 +11,7 @@ type ButtonProps = {
   loading?: boolean;
   disabled?: boolean;
   fullWidth?: boolean;
+  icon?: ReactNode;
 };
 
 const backgrounds: Record<Variant, string> = {
@@ -33,6 +35,7 @@ export function Button({
   loading = false,
   disabled = false,
   fullWidth = false,
+  icon,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
@@ -54,13 +57,21 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={textColors[variant]} />
       ) : (
-        <Text style={[styles.label, { color: textColors[variant] }]}>{label}</Text>
+        <View style={styles.content}>
+          {icon}
+          <Text style={[styles.label, { color: textColors[variant] }]}>{label}</Text>
+        </View>
       )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   base: {
     minHeight: 44,
     borderRadius: radius.md,
