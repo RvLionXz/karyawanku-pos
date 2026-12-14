@@ -24,7 +24,7 @@ export function OrderTableHeader() {
       <Text style={[styles.headText, styles.colCode]}>Kode</Text>
       <Text style={[styles.headText, styles.colTime]}>Waktu</Text>
       <Text style={[styles.headText, styles.colMethod]}>Metode</Text>
-      <Text style={[styles.headText, styles.colTotal, styles.right]}>Total</Text>
+      <Text style={[styles.headText, styles.colTotal]}>Total</Text>
       <Text style={[styles.headText, styles.colStatus]}>Status</Text>
       <View style={styles.colAction} />
     </View>
@@ -39,7 +39,7 @@ export function OrderTableRow({ order, onOpen }: { order: Order; onOpen: () => v
       <View style={styles.colMethod}>
         <OrderMethodBadge method={order.payment_method} />
       </View>
-      <Text style={[styles.colTotal, styles.total, styles.right]}>{formatRupiah(order.total)}</Text>
+      <Text style={[styles.colTotal, styles.total]}>{formatRupiah(order.total)}</Text>
       <View style={styles.colStatus}>
         <OrderStatusBadge status={order.status} />
       </View>
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   headRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    justifyContent: 'space-between',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     backgroundColor: colors.bg,
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    justifyContent: 'space-between',
     minHeight: 56,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -96,26 +96,23 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   colCode: {
-    width: 110,
-  },
-  colTime: {
-    width: 170,
-  },
-  colMethod: {
     width: 100,
   },
+  colTime: {
+    width: 64,
+  },
+  colMethod: {
+    width: 90,
+  },
   colTotal: {
-    width: 110,
+    width: 104,
   },
   colStatus: {
-    width: 110,
+    width: 82,
   },
   colAction: {
-    width: 48,
+    width: 40,
     alignItems: 'flex-end',
-  },
-  right: {
-    textAlign: 'right',
   },
   code: {
     fontFamily: fonts.semiBold,
