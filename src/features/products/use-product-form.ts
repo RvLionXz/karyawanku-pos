@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { emptyProductImage, type ProductImage } from '@/components/ui/PhotoField';
+import { usePaywall } from '@/features/subscription/paywall-dialog';
 import { digitsOnly, toInteger } from '@/lib/format';
 import { getBusinessId } from '@/lib/repositories/businesses';
 import { createProduct, updateProduct } from '@/lib/repositories/products';
@@ -19,6 +20,7 @@ type UseProductFormParams = {
 };
 
 export function useProductForm({ mode, product, onSaved }: UseProductFormParams) {
+  const { notifyError } = usePaywall();
   const [name, setName] = useState(product?.name ?? '');
   const [categoryId, setCategoryId] = useState(product?.category_id ?? '');
   const [price, setPrice] = useState(product ? String(product.price) : '');
@@ -91,7 +93,10 @@ export function useProductForm({ mode, product, onSaved }: UseProductFormParams)
 
       await onSaved();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal menyimpan produk.');
+      const message =
+        cause instanceof Error ? cause.message : 'Gagal menyimpan produk.';
+      setError(message);
+      notifyError(message);
     } finally {
       setSaving(false);
     }

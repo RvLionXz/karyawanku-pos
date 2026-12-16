@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePaywall } from '@/features/subscription/paywall-dialog';
 import { digitsOnly, toInteger } from '@/lib/format';
 import type { PaymentMethod } from '@/types/entities';
 
@@ -13,6 +14,7 @@ type UseCheckoutParams = {
 };
 
 export function useCheckout({ total, methods, onSubmit }: UseCheckoutParams) {
+  const { notifyError } = usePaywall();
   const [method, setMethod] = useState<PaymentMethod>(methods[0] ?? 'cash');
   const [paid, setPaidRaw] = useState('');
   const [print, setPrint] = useState(true);
@@ -45,7 +47,10 @@ export function useCheckout({ total, methods, onSubmit }: UseCheckoutParams) {
     try {
       await onSubmit({ method, paidAmount, print });
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Gagal memproses pembayaran.');
+      const message =
+        cause instanceof Error ? cause.message : 'Gagal memproses pembayaran.';
+      setError(message);
+      notifyError(message);
     } finally {
       setSubmitting(false);
     }

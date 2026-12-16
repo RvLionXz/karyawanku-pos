@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
 import {
   Pressable,
@@ -40,6 +42,7 @@ export function PengaturanForm({ business }: PengaturanFormProps) {
     return (
       <Screen header={<PageHeader title="Pengaturan" subtitle="Profil warung dan metode pembayaran." />}>
         {message}
+        <SubscriptionLink />
         <BusinessProfileFields controller={controller} stacked />
 
         <View style={styles.divider} />
@@ -78,6 +81,7 @@ export function PengaturanForm({ business }: PengaturanFormProps) {
       }
     >
       {message}
+      <SubscriptionLink />
       <View style={styles.columns}>
         <View style={styles.left}>
           <SectionCard title="Profil warung" meta="Tampil di struk dan laporan">
@@ -114,6 +118,21 @@ function SectionCard({
       </View>
       {children}
     </View>
+  );
+}
+
+function SubscriptionLink() {
+  return (
+    <Link href="/langganan" asChild>
+      <Pressable accessibilityRole="button" style={styles.subscriptionLink}>
+        <Ionicons name="card-outline" size={18} color={colors.primary} />
+        <View style={styles.subscriptionText}>
+          <Text style={styles.subscriptionTitle}>Langganan</Text>
+          <Text style={styles.subscriptionMeta}>Paket, pemakaian, dan riwayat pembayaran</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+      </Pressable>
+    </Link>
   );
 }
 
@@ -196,5 +215,31 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: 13,
     color: colors.danger,
+  },
+  subscriptionLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 56,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+  },
+  subscriptionText: {
+    flex: 1,
+    gap: 2,
+  },
+  subscriptionTitle: {
+    fontFamily: fonts.semiBold,
+    fontSize: 14,
+    color: colors.ink,
+  },
+  subscriptionMeta: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.muted,
   },
 });

@@ -1,0 +1,10 @@
+project_id = "karyawanku"
+
+[functions.paywuz-create-invoice]
+verify_jwt = true
+
+[functions.paywuz-webhook]
+verify_jwt = false
+
+[functions.paywuz-reconcile]
+verify_jwt = false

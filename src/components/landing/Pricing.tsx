@@ -12,7 +12,7 @@ export function Pricing({ onStart }: { onStart: () => void }) {
           <CenteredHeading
             eyebrow="HARGA"
             title="Harga jujur, tanpa kejutan"
-            subtitle="Mulai gratis, upgrade saat bisnismu tumbuh. Batalkan kapan saja."
+            subtitle="Mulai gratis, upgrade saat bisnismu tumbuh."
           />
         </Reveal>
         <View style={[styles.list, desktop && styles.listDesktop]}>
@@ -39,6 +39,11 @@ export function Pricing({ onStart }: { onStart: () => void }) {
                       {plan.period}
                     </Text>
                   </View>
+                  {plan.note ? (
+                    <Text style={[styles.note, { color: dark ? '#D9D0F3' : colors.muted }]}>
+                      {plan.note}
+                    </Text>
+                  ) : null}
                   <View style={[styles.divider, { backgroundColor: dark ? '#FFFFFF22' : colors.border }]} />
                   <View style={styles.featureList}>
                     {plan.features.map((feature) => (
@@ -87,6 +92,7 @@ const styles = StyleSheet.create({
   priceRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, marginTop: 10 },
   price: { fontFamily: fonts.semiBold, fontSize: 38, lineHeight: 42 },
   period: { fontFamily: fonts.regular, fontSize: 13, paddingBottom: 6 },
+  note: { fontFamily: fonts.regular, fontSize: 11, marginTop: 4 },
   divider: { height: 1, marginVertical: 20 },
   featureList: { gap: 14, flexGrow: 1 },
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

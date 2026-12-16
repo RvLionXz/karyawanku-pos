@@ -1,6 +1,8 @@
 import { Redirect } from 'expo-router';
 import { AppShell } from '@/components/layout/AppShell';
 import { useAuth } from '@/features/auth/auth-context';
+import { PaywallProvider } from '@/features/subscription/paywall-dialog';
+import { SubscriptionProvider } from '@/features/subscription/subscription-context';
 
 export default function AppLayout() {
   const { session, loading, configured } = useAuth();
@@ -13,5 +15,11 @@ export default function AppLayout() {
     return <Redirect href="/masuk" />;
   }
 
-  return <AppShell />;
+  return (
+    <SubscriptionProvider>
+      <PaywallProvider>
+        <AppShell />
+      </PaywallProvider>
+    </SubscriptionProvider>
+  );
 }

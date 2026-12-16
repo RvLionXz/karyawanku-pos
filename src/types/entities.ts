@@ -75,3 +75,72 @@ export interface OrderItem {
   subtotal: number;
   note: string | null;
 }
+
+export type PlanCode = 'free' | 'pro' | 'bisnis' | 'jaringan';
+export type BillingCycle = 'monthly' | 'yearly';
+export type SubscriptionStatus = 'trialing' | 'active' | 'grace' | 'expired' | 'archived';
+export type InvoiceStatus =
+  | 'pending'
+  | 'paid'
+  | 'paid_needs_review'
+  | 'expired'
+  | 'cancelled'
+  | 'failed';
+
+export interface PlanLimits {
+  products: number;
+  photos: number;
+  monthly_orders: number;
+  retention_days: number;
+  watermark: boolean;
+}
+
+export interface Entitlements {
+  business_id: string;
+  plan: {
+    code: PlanCode;
+    name: string;
+    limits: PlanLimits;
+  };
+  status: SubscriptionStatus;
+  billing_cycle: BillingCycle;
+  current_period_start: ISODate;
+  current_period_end: ISODate;
+  grace_until: ISODate | null;
+  trial_end: ISODate | null;
+  trial_used: boolean;
+  cancel_at_period_end: boolean;
+  can_write: boolean;
+  usage: {
+    products: number;
+    photos: number;
+    trx_this_month: number;
+  };
+  limits: PlanLimits;
+}
+
+export interface Invoice {
+  id: string;
+  business_id: string;
+  subscription_id: string | null;
+  number: string;
+  plan_code: PlanCode;
+  billing_cycle: BillingCycle;
+  amount: number;
+  fee_amount: number;
+  fee_payer: 'merchant' | 'customer';
+  total_payment: number;
+  net_amount: number;
+  status: InvoiceStatus;
+  provider: string;
+  provider_order_id: string | null;
+  provider_trx_id: string | null;
+  payment_url: string | null;
+  qr_string: string | null;
+  va_number: string | null;
+  period_end_before: ISODate | null;
+  proration_invoice_id: string | null;
+  expires_at: ISODate | null;
+  paid_at: ISODate | null;
+  created_at: ISODate;
+}

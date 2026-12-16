@@ -61,6 +61,7 @@ export type Plan = {
   name: string;
   price: string;
   period: string;
+  note?: string;
   popular: boolean;
   features: string[];
   cta: string;
@@ -73,25 +74,26 @@ export const plans: Plan[] = [
     price: 'Rp0',
     period: 'selamanya',
     popular: false,
-    features: ['1 toko', '1 akun kasir', 'Transaksi tanpa batas', 'Laporan dasar'],
+    features: ['30 produk', '300 transaksi/bulan', '15 foto produk', 'Laporan 90 hari'],
     cta: 'Pilih Gratis',
     ctaVariant: 'soft',
   },
   {
     name: 'Pro',
-    price: 'Rp49rb',
+    price: 'Rp59rb',
     period: '/bulan',
     popular: true,
-    features: ['1 toko, 3 kasir', 'Kelola stok & peringatan', 'Laporan lengkap', 'Struk kustom'],
+    features: ['150 produk', '1.500 transaksi/bulan', '100 foto produk', 'Laporan 12 bulan', 'Trial 14 hari'],
     cta: 'Pilih Pro',
     ctaVariant: 'primary',
   },
   {
     name: 'Bisnis',
-    price: 'Rp149rb',
+    price: 'Rp129rb',
     period: '/bulan',
+    note: 'Harga launch, normal Rp149.000/bln',
     popular: false,
-    features: ['Multi cabang', 'Kasir tanpa batas', 'Laporan konsolidasi', 'Dukungan prioritas'],
+    features: ['400 produk', '4.000 transaksi/bulan', '300 foto produk', 'Laporan 24 bulan'],
     cta: 'Pilih Bisnis',
     ctaVariant: 'soft',
   },
@@ -107,8 +109,20 @@ export const faqs: { q: string; a: string }[] = [
     a: 'Ya, cukup koneksi internet ringan. Data tersimpan otomatis di cloud sehingga aman dan bisa diakses dari perangkat lain.',
   },
   {
-    q: 'Bisakah mengelola lebih dari satu cabang?',
-    a: 'Bisa pada paket Bisnis. Kamu dapat memantau stok dan laporan semua cabang dalam satu dasbor.',
+    q: 'Apakah ada paket gratis dan trial?',
+    a: 'Ada. Paket Gratis permanen untuk mulai jualan dengan 30 produk dan 300 transaksi per bulan. Paket Pro juga bisa dicoba gratis 14 hari sekali per akun.',
+  },
+  {
+    q: 'Bisakah upgrade kapan saja?',
+    a: 'Bisa. Upgrade berlaku setelah pembayaran terkonfirmasi, tanpa menghapus data tokomu. Opsi berhenti berlangganan akan segera hadir.',
+  },
+  {
+    q: 'Berapa harga paket tahunan?',
+    a: 'Pro Rp590.000/tahun dan Bisnis Rp1.290.000/tahun, hemat sekitar 2 bulan dibanding bulanan. Harga launch Bisnis Rp129.000/bulan dari normal Rp149.000.',
+  },
+  {
+    q: 'Bagaimana kalau kuota transaksi habis?',
+    a: 'Sementara ini kamu bisa upgrade paket untuk menambah kuota. Top-up kuota (Rp10.000 untuk +1.000 transaksi atau +50 foto) akan segera hadir.',
   },
   {
     q: 'Apakah data toko saya aman?',

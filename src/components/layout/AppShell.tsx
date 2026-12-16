@@ -3,6 +3,7 @@ import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts, layout, radius, spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
+import { SubscriptionStatusBanner } from '@/features/subscription/subscription-status-banner';
 import { BottomNav } from './BottomNav';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
@@ -27,6 +28,7 @@ export function AppShell() {
         <Sidebar />
         <View style={styles.content}>
           <Topbar />
+          <SubscriptionStatusBanner />
           <View style={styles.flex}>
             <Slot />
           </View>
@@ -38,6 +40,7 @@ export function AppShell() {
   if (isSubPage(pathname)) {
     return (
       <SafeAreaView style={styles.flex} edges={['top', 'bottom']}>
+        <SubscriptionStatusBanner />
         <Slot />
       </SafeAreaView>
     );
@@ -58,6 +61,7 @@ export function AppShell() {
           <Text style={styles.avatarText}>{initial}</Text>
         </View>
       </View>
+      <SubscriptionStatusBanner />
       <View style={styles.flex}>
         <Slot />
       </View>

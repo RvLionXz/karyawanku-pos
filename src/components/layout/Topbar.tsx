@@ -8,6 +8,7 @@ const PAGE_TITLES: { prefix: string; label: string }[] = [
   { prefix: '/produk', label: 'Produk' },
   { prefix: '/stok', label: 'Stok' },
   { prefix: '/laporan', label: 'Laporan' },
+  { prefix: '/langganan', label: 'Langganan' },
   { prefix: '/pengaturan', label: 'Pengaturan' },
 ];
 
