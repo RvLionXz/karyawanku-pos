@@ -1,3 +1,4 @@
+# Karyawanku POS — https://karyawanku.web.id
 User-agent: *
 Allow: /
 
@@ -7,5 +8,30 @@ Disallow: /produk
 Disallow: /stok
 Disallow: /laporan
 Disallow: /pengaturan
+
+# Crawler AI / LLM — diizinkan agar konten bisa dikutip di jawaban AI
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://karyawanku.web.id/sitemap.xml

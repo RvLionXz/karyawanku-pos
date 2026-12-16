@@ -1,0 +1,25 @@
+# Karyawanku POS
+
+> Karyawanku POS adalah aplikasi kasir (point of sale) ringan untuk warung dan UMKM F&B. Transaksi cepat, stok otomatis, multi-metode bayar (tunai, QRIS, e-wallet, transfer), dan laporan penjualan — tersedia di web dan Android dari satu akun. Data dipisah per toko (multi-tenant) dengan autentikasi.
+
+## Ringkasan
+- Jenis: aplikasi bisnis / POS (BusinessApplication)
+- Platform: Web (browser) dan Android (APK)
+- Untuk: warung, kedai, UMKM makanan & minuman
+- Bahasa: Indonesia
+- Harga: tersedia paket Gratis; paket berbayar Pro dan Bisnis
+
+## Fitur
+- Kasir cepat: keranjang, diskon, catatan, pembayaran tunai & non-tunai, struk cetak/digital.
+- Produk & stok: kelola produk & kategori, stok otomatis, riwayat perubahan stok, peringatan stok menipis.
+- Laporan: omzet, produk terlaris, metode pembayaran, riwayat & detail transaksi dengan filter periode.
+- Multi-tenant: data tiap toko terisolasi; satu pemilik per bisnis.
+
+## Halaman penting
+- [Beranda](https://karyawanku.web.id/): ringkasan produk, fitur, harga, dan FAQ.
+- [Daftar](https://karyawanku.web.id/daftar): membuat akun & bisnis baru.
+- [Masuk](https://karyawanku.web.id/masuk): login pemilik.
+
+## Sumber
+- [Sitemap](https://karyawanku.web.id/sitemap.xml)
+- [Repositori GitHub](https://github.com/RvLionXz/karyawanku-pos)
