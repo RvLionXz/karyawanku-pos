@@ -1,4 +1,4 @@
-export type SectionKey = 'fitur' | 'solusi' | 'harga' | 'faq';
+export type SectionKey = 'fitur' | 'solusi' | 'harga' | 'faq' | 'about';
 
 export const navLinks: { key: SectionKey; label: string }[] = [
   { key: 'fitur', label: 'Fitur' },
@@ -9,16 +9,16 @@ export const navLinks: { key: SectionKey; label: string }[] = [
 
 export const trustLogos = [
   'Warung Kopi',
-  'Bakso Pak T',
-  'Toko Sejahtera',
+  'Bakso',
+  'Toko Kelontong',
   'Ayam Geprek',
-  'Kue Ibu',
+  'Kue Rumahan',
 ];
 
 export const stats: { value: string; label: string }[] = [
-  { value: '4.000+', label: 'Warung aktif' },
-  { value: '1 jt+', label: 'Transaksi tercatat' },
-  { value: '4.9/5', label: 'Rating pengguna' },
+  { value: '2 platform', label: 'Web & Android' },
+  { value: 'Cloud', label: 'Data tersimpan otomatis' },
+  { value: 'Rp0', label: 'Mulai gratis' },
 ];
 
 export type FeatureImage = 'kasir' | 'produk' | 'laporan';
@@ -116,30 +116,6 @@ export const faqs: { q: string; a: string }[] = [
   },
 ];
 
-export const testimonials: { quote: string; initial: string; name: string; role: string }[] = [
-  {
-    quote:
-      'Sejak pakai Karyawanku, tutup toko jadi lebih cepat. Laporan langsung jadi dan stok tidak pernah selisih lagi.',
-    initial: 'R',
-    name: 'Rina A.',
-    role: 'Warung Kopi Sederhana',
-  },
-  {
-    quote:
-      'Kasirnya simpel, anak baru langsung bisa pakai. Pembayaran QRIS dan tunai beres dalam satu layar.',
-    initial: 'B',
-    name: 'Budi S.',
-    role: 'Bakso Pak Budi',
-  },
-  {
-    quote:
-      'Fitur stoknya menyelamatkan. Dapat peringatan sebelum bahan habis, jadi bisa restock tepat waktu.',
-    initial: 'S',
-    name: 'Sari M.',
-    role: 'Dapur Sari',
-  },
-];
-
 export type FooterLinkItem = {
   label: string;
   href: string;
@@ -168,9 +144,25 @@ export const footerColumns: {
   {
     title: 'Proyek',
     links: [
+      { label: 'Tentang Karyawanku', href: '/#about' },
       {
         label: 'GitHub karyawanku-pos',
         href: 'https://github.com/RvLionXz/karyawanku-pos',
+        external: true,
+      },
+      {
+        label: 'Reval Maulidan (pembuat)',
+        href: 'https://github.com/RvLionXz',
+        external: true,
+      },
+      {
+        label: 'Kontak & laporan bug',
+        href: 'https://github.com/RvLionXz/karyawanku-pos/issues',
+        external: true,
+      },
+      {
+        label: 'Android APK',
+        href: 'https://github.com/RvLionXz/karyawanku-pos/releases/latest',
         external: true,
       },
     ],

@@ -7,10 +7,11 @@
 - Platform: Web (browser) dan Android (APK)
 - Untuk: warung, kedai, UMKM makanan & minuman
 - Bahasa: Indonesia
-- Harga: Gratis Rp0; paket berbayar Pro dan Bisnis
+- Harga: Gratis Rp0 selamanya; Pro Rp49.000/bulan; Bisnis Rp149.000/bulan
+- Catatan fitur: multi-cabang dan staf multi-pengguna segera hadir (belum tersedia)
 
 ## Fitur
-- Kasir cepat: keranjang, diskon, catatan, pembayaran tunai & non-tunai, struk cetak/digital.
+- Kasir cepat: keranjang, diskon, catatan, pembayaran tunai & non-tunai (QRIS, e-wallet, transfer), struk cetak/digital.
 - Produk & stok: kelola produk & kategori, stok otomatis, riwayat perubahan stok, peringatan stok menipis.
 - Laporan: omzet, produk terlaris, metode pembayaran, riwayat & detail transaksi dengan filter periode.
 - Multi-tenant: data tiap toko terisolasi; satu pemilik per bisnis.
@@ -18,9 +19,17 @@
 
 ## Halaman penting
 - [Beranda](https://karyawanku.web.id/): ringkasan produk, fitur, harga, dan FAQ.
-- [Daftar](https://karyawanku.web.id/daftar): membuat akun & bisnis baru.
+- [Fitur](https://karyawanku.web.id/#fitur): penjelasan kasir, produk & stok, dan laporan penjualan.
+- [Harga](https://karyawanku.web.id/#harga): perbandingan paket Gratis, Pro, dan Bisnis.
+- [FAQ](https://karyawanku.web.id/#faq): pertanyaan umum seputar Karyawanku POS.
+- [Tentang Karyawanku](https://karyawanku.web.id/#about): pembuat dan kontak proyek.
+- [Daftar](https://karyawanku.web.id/daftar): membuat akun & bisnis baru secara gratis.
 - [Masuk](https://karyawanku.web.id/masuk): login pemilik.
 
 ## Sumber
-- [Sitemap](https://karyawanku.web.id/sitemap.xml)
-- [Repositori GitHub](https://github.com/RvLionXz/karyawanku-pos)
+- [robots.txt](https://karyawanku.web.id/robots.txt): aturan crawler dan sitemap.
+- [Sitemap](https://karyawanku.web.id/sitemap.xml): daftar halaman publik yang diindeks.
+- [llms-full.txt](https://karyawanku.web.id/llms-full.txt): versi panjang informasi produk untuk LLM.
+- [Repositori GitHub](https://github.com/RvLionXz/karyawanku-pos): kode sumber proyek.
+- [GitHub Releases](https://github.com/RvLionXz/karyawanku-pos/releases/latest): unduhan Android APK.
+- [GitHub Issues](https://github.com/RvLionXz/karyawanku-pos/issues): kontak dan laporan bug.

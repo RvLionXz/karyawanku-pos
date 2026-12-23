@@ -68,7 +68,7 @@ export function Hero({ onNavigate, onStart }: HeroProps) {
                 </View>
               </Reveal>
               <Reveal variant="up" delay={330}>
-                <Text style={styles.trustMini}>Gratis 14 hari · Tanpa kartu kredit · Web & mobile</Text>
+                <Text style={styles.trustMini}>Gratis selamanya · Tanpa kartu kredit · Web & Android</Text>
               </Reveal>
             </View>
             <Reveal variant="scale" delay={220} style={[styles.heroMock, desktop && styles.heroMockDesktop]}>
@@ -82,7 +82,7 @@ export function Hero({ onNavigate, onStart }: HeroProps) {
         <Container>
           <Reveal variant="fade">
             <Text style={styles.trustHead}>
-              Dipercaya oleh 4.000+ pemilik warung di seluruh Indonesia
+              Dirancang untuk warung, kedai, dan UMKM F&B di Indonesia
             </Text>
           </Reveal>
           <Reveal variant="up" delay={120}>

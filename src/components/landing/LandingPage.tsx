@@ -7,6 +7,7 @@ import type { SectionKey } from '@/features/landing/content';
 import { Hero } from './Hero';
 import { Features } from './Features';
 import { Highlights } from './Highlights';
+import { About } from './About';
 import { Pricing } from './Pricing';
 import { Faq } from './Faq';
 import { Closing } from './Closing';
@@ -65,6 +66,9 @@ export function LandingPage() {
           </View>
           <View nativeID="solusi" onLayout={register('solusi')}>
             <Highlights />
+          </View>
+          <View nativeID="about" onLayout={register('about')}>
+            <About />
           </View>
           <View nativeID="harga" onLayout={register('harga')}>
             <Pricing onStart={start} />

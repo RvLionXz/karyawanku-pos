@@ -1,0 +1,52 @@
+# Karyawanku POS — Informasi Lengkap untuk LLM
+
+> Karyawanku POS adalah aplikasi kasir (point of sale) berbasis web dan Android untuk warung, kedai, serta UMKM makanan dan minuman di Indonesia. Aplikasi ini membantu mencatat transaksi dengan cepat, mengelola produk dan stok otomatis, menerima berbagai metode pembayaran, dan melihat laporan penjualan.
+
+## Ringkasan produk
+Karyawanku POS dirancang untuk pemilik usaha kecil yang ingin mencatat penjualan lebih rapi tanpa sistem yang rumit. Satu akun dapat digunakan di browser web maupun aplikasi Android. Data tersimpan di cloud, dipisah per toko (multi-tenant), dan hanya dapat diakses oleh akun yang berhak. Karyawanku dirancang dan dikembangkan oleh Reval Maulidan.
+
+## Fitur aktual
+- Kasir cepat: keranjang belanja, diskon, catatan transaksi, pembayaran tunai dan non-tunai (QRIS, e-wallet, transfer), serta struk cetak dan digital.
+- Produk dan stok: tambah dan kelola produk serta kategori, stok otomatis berkurang saat transaksi, riwayat perubahan stok, dan peringatan stok menipis.
+- Laporan penjualan: ringkasan omzet, produk terlaris, metode pembayaran, serta riwayat dan detail transaksi dengan filter periode.
+- Web dan Android dari satu akun.
+- Isolasi data per toko (multi-tenant).
+- Multi-cabang dan staf multi-pengguna: segera hadir, belum tersedia saat ini.
+
+## Harga (paket produksi)
+- Gratis — Rp0 selamanya: 1 toko, 1 akun kasir, transaksi tanpa batas, laporan dasar.
+- Pro — Rp49.000/bulan: 1 toko, 3 kasir, kelola stok dan peringatan, laporan lengkap, struk kustom.
+- Bisnis — Rp149.000/bulan: multi cabang (segera hadir), kasir tanpa batas, laporan konsolidasi, dukungan prioritas.
+
+## Cara mulai
+1. Buka https://karyawanku.web.id/daftar dan buat akun serta bisnis baru secara gratis.
+2. Tambahkan produk, harga, kategori, dan stok di menu Produk.
+3. Buka menu Kasir, pilih produk, dan catat transaksi pertama.
+4. Lihat laporan penjualan di menu Laporan.
+
+## FAQ singkat
+- Apakah bisa dipakai di HP dan komputer? Bisa. Karyawanku berjalan di browser web maupun aplikasi Android.
+- Apakah butuh internet? Ya, cukup koneksi internet ringan; data tersimpan otomatis di cloud.
+- Apakah ada paket gratis? Ada. Paket Gratis Rp0 selamanya untuk 1 toko dan 1 akun kasir.
+- Apakah bisa mengelola lebih dari satu cabang? Belum. Fitur multi-cabang sedang disiapkan dan akan segera hadir.
+- Apakah data aman? Data dipisah per toko dan hanya dapat diakses akun yang berhak.
+
+## Teknologi
+- Antarmuka: Expo dan React Native (web dan Android dari satu basis kode).
+- Backend dan basis data: Supabase dengan autentikasi dan isolasi data per toko.
+
+## Tautan penting
+- [Beranda](https://karyawanku.web.id/)
+- [Fitur](https://karyawanku.web.id/#fitur)
+- [Harga](https://karyawanku.web.id/#harga)
+- [FAQ](https://karyawanku.web.id/#faq)
+- [Tentang Karyawanku](https://karyawanku.web.id/#about)
+- [Daftar](https://karyawanku.web.id/daftar)
+- [Masuk](https://karyawanku.web.id/masuk)
+- [Sitemap](https://karyawanku.web.id/sitemap.xml)
+- [robots.txt](https://karyawanku.web.id/robots.txt)
+- [Repositori GitHub](https://github.com/RvLionXz/karyawanku-pos)
+- [GitHub Releases (Android APK)](https://github.com/RvLionXz/karyawanku-pos/releases/latest)
+
+## Kontak
+Laporan bug, masukan, dan pertanyaan teknis dapat disampaikan melalui GitHub Issues: https://github.com/RvLionXz/karyawanku-pos/issues

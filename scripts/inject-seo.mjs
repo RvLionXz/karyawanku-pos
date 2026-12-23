@@ -54,6 +54,14 @@ const graph = {
       description: DESC,
     },
     {
+      '@type': 'Person',
+      '@id': `${SITE}/#founder`,
+      name: 'Reval Maulidan',
+      url: 'https://github.com/RvLionXz',
+      sameAs: ['https://github.com/RvLionXz'],
+      description: 'Pengembang Karyawanku POS',
+    },
+    {
       '@type': 'SoftwareApplication',
       '@id': `${SITE}/#app`,
       name: 'Karyawanku POS',
@@ -63,6 +71,9 @@ const graph = {
       description: DESC,
       inLanguage: 'id-ID',
       softwareVersion: pkg.version,
+      author: { '@id': `${SITE}/#founder` },
+      publisher: { '@id': `${SITE}/#organization` },
+      downloadUrl: `${GITHUB}/releases/latest`,
       featureList: [
         'Kasir cepat: keranjang, diskon, catatan, dan multi-metode pembayaran (tunai, QRIS, e-wallet, transfer)',
         'Produk & stok: kelola produk dan kategori, stok otomatis, riwayat perubahan stok, peringatan stok menipis',
@@ -72,9 +83,34 @@ const graph = {
       ],
       screenshot: OG_IMAGE,
       offers: {
-        '@type': 'Offer',
-        price: '0',
+        '@type': 'AggregateOffer',
         priceCurrency: 'IDR',
+        lowPrice: '0',
+        highPrice: '149000',
+        offerCount: 3,
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Gratis',
+            price: '0',
+            priceCurrency: 'IDR',
+            url: `${SITE}/daftar`,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Pro',
+            price: '49000',
+            priceCurrency: 'IDR',
+            url: `${SITE}/daftar`,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Bisnis',
+            price: '149000',
+            priceCurrency: 'IDR',
+            url: `${SITE}/daftar`,
+          },
+        ],
       },
     },
     {
@@ -84,16 +120,18 @@ const graph = {
       url: `${SITE}/`,
       logo: {
         '@type': 'ImageObject',
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
+        url: `${SITE}/logo.png`,
+        width: 512,
+        height: 512,
       },
-      founder: {
-        '@type': 'Person',
-        name: 'Reval Maulidan',
-        url: 'https://github.com/RvLionXz',
-      },
+      founder: { '@id': `${SITE}/#founder` },
       sameAs: [GITHUB],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        url: `${GITHUB}/issues`,
+        availableLanguage: ['id'],
+      },
     },
   ],
 };
@@ -102,10 +140,15 @@ const head = [
   `<title>${TITLE}</title>`,
   `<meta name="description" content="${DESC}" />`,
   `<meta name="keywords" content="aplikasi kasir, POS, warung, UMKM, laporan penjualan, stok, Karyawanku" />`,
+  `<meta name="author" content="Reval Maulidan" />`,
   `<meta name="robots" content="index, follow, max-image-preview:large" />`,
   `<meta name="google-site-verification" content="sN_46CX9RufiA5Un9zKIeBg5mubnciV7tUEDrAE5gHg" />`,
   `<meta name="theme-color" content="#5830B8" />`,
   `<link rel="canonical" href="${SITE}/" />`,
+  `<link rel="author" href="https://github.com/RvLionXz" />`,
+  `<link rel="apple-touch-icon" href="/logo.png" />`,
+  `<link rel="preconnect" href="https://slxkpagvgistmzdylxnd.supabase.co" crossorigin />`,
+  `<link rel="dns-prefetch" href="https://slxkpagvgistmzdylxnd.supabase.co" />`,
   `<meta property="og:type" content="website" />`,
   `<meta property="og:site_name" content="Karyawanku POS" />`,
   `<meta property="og:title" content="${TITLE}" />`,
@@ -113,6 +156,7 @@ const head = [
   `<meta property="og:url" content="${SITE}/" />`,
   `<meta property="og:locale" content="id_ID" />`,
   `<meta property="og:image" content="${OG_IMAGE}" />`,
+  `<meta property="og:image:type" content="image/png" />`,
   `<meta property="og:image:width" content="1200" />`,
   `<meta property="og:image:height" content="630" />`,
   `<meta property="og:image:alt" content="${OG_IMAGE_ALT}" />`,
@@ -136,10 +180,17 @@ const answer =
   'Untuk mulai, buat akun di halaman Daftar gratis, tambahkan produk beserta harga dan stok, lalu buka menu Kasir untuk mencatat transaksi pertama. ' +
   'Karyawanku dirancang dan dikembangkan oleh Reval Maulidan.';
 
+const directAnswer =
+  'Karyawanku POS adalah aplikasi kasir (point of sale) untuk warung, kedai, dan UMKM F&B di Indonesia. ' +
+  'Aplikasi ini tersedia di web dan Android, membantu mencatat transaksi, mengelola produk dan stok, menerima pembayaran tunai maupun non-tunai, serta melihat laporan penjualan. ' +
+  'Harga mulai dari paket Gratis Rp0 selamanya, lalu Pro Rp49.000/bulan dan Bisnis Rp149.000/bulan.';
+
 const noscript =
   `<noscript>` +
   `<h1>Karyawanku POS — aplikasi kasir untuk warung &amp; UMKM</h1>` +
   `<p>${answer}</p>` +
+  `<h2>Apa itu Karyawanku POS?</h2>` +
+  `<p>${directAnswer}</p>` +
   `<h2>Fitur Karyawanku POS</h2>` +
   `<ul>` +
   `<li>Kasir cepat: keranjang, diskon, catatan, dan multi-metode pembayaran (tunai, QRIS, e-wallet, transfer).</li>` +
@@ -148,11 +199,14 @@ const noscript =
   `<li>Web &amp; Android dari satu akun; data tiap toko terisolasi dan aman.</li>` +
   `</ul>` +
   `<h2>Paket &amp; harga</h2>` +
-  `<ul>` +
-  `<li>Gratis — Rp0 selamanya: 1 toko, 1 akun kasir, transaksi tanpa batas, laporan dasar.</li>` +
-  `<li>Pro — Rp49.000/bulan: 1 toko, 3 kasir, kelola stok &amp; peringatan, laporan lengkap, struk kustom.</li>` +
-  `<li>Bisnis — Rp149.000/bulan: multi cabang (segera hadir), kasir tanpa batas, laporan konsolidasi, dukungan prioritas.</li>` +
-  `</ul>` +
+  `<table>` +
+  `<thead><tr><th>Paket</th><th>Harga</th><th>Fitur utama</th></tr></thead>` +
+  `<tbody>` +
+  `<tr><td>Gratis</td><td>Rp0 selamanya</td><td>1 toko, 1 akun kasir, transaksi tanpa batas, laporan dasar.</td></tr>` +
+  `<tr><td>Pro</td><td>Rp49.000/bulan</td><td>1 toko, 3 kasir, kelola stok &amp; peringatan, laporan lengkap, struk kustom.</td></tr>` +
+  `<tr><td>Bisnis</td><td>Rp149.000/bulan</td><td>Multi cabang (segera hadir), kasir tanpa batas, laporan konsolidasi, dukungan prioritas.</td></tr>` +
+  `</tbody>` +
+  `</table>` +
   `<h2>Cara mulai</h2>` +
   `<ol>` +
   `<li><a href="/daftar">Daftar gratis</a> untuk membuat akun dan bisnis baru.</li>` +
@@ -160,7 +214,13 @@ const noscript =
   `<li>Buka menu Kasir, pilih produk, lalu catat transaksi pertamamu.</li>` +
   `</ol>` +
   `<h2>FAQ</h2><dl>${faqHtml}</dl>` +
-  `<p>Jelajahi <a href="/#fitur">fitur Karyawanku POS</a>, lihat <a href="/#harga">harga paket</a>, baca <a href="/#faq">FAQ</a>, <a href="/daftar">daftar gratis</a>, atau <a href="/masuk">masuk ke aplikasi</a>. Kode sumber tersedia di <a href="${GITHUB}">GitHub karyawanku-pos</a>. Aplikasi ini membutuhkan JavaScript — buka di browser modern.</p>` +
+  `<h3>Apakah Karyawanku bisa dipakai di HP dan komputer?</h3>` +
+  `<p>Bisa. Karyawanku berjalan di browser web maupun aplikasi Android dari satu akun, jadi kasir dapat dipakai di HP, tablet, atau komputer selama terhubung internet.</p>` +
+  `<h3>Apakah ada paket gratis?</h3>` +
+  `<p>Ada. Paket Gratis Rp0 selamanya mencakup 1 toko, 1 akun kasir, transaksi tanpa batas, dan laporan dasar. Paket berbayar Pro Rp49.000/bulan dan Bisnis Rp149.000/bulan tersedia saat bisnis berkembang.</p>` +
+  `<h2>Tentang Karyawanku</h2>` +
+  `<p>Karyawanku dirancang dan dikembangkan oleh <a href="https://github.com/RvLionXz" rel="author">Reval Maulidan</a>, mahasiswa Teknologi Informasi UIN Ar-Raniry yang fokus di pengembangan web dan mobile. Kode sumber proyek tersedia di <a href="${GITHUB}">GitHub karyawanku-pos</a>, dan laporan bug atau masukan dapat dikirim melalui <a href="${GITHUB}/issues">Kontak &amp; laporan bug</a>.</p>` +
+  `<p>Jelajahi <a href="/#fitur">fitur Karyawanku POS</a>, lihat <a href="/#harga">harga paket</a>, baca <a href="/#faq">FAQ</a>, kenali <a href="/#about">Tentang Karyawanku</a>, <a href="/daftar">daftar gratis</a>, atau <a href="/masuk">masuk ke aplikasi</a>. Aplikasi ini membutuhkan JavaScript — buka di browser modern.</p>` +
   `</noscript>`;
 
 let html = readFileSync(file, 'utf8');
