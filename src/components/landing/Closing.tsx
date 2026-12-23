@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { colors, fonts } from '@/constants/theme';
-import { footerColumns, type SectionKey } from '@/features/landing/content';
+import { footerColumns, type FooterLinkItem, type SectionKey } from '@/features/landing/content';
 import { Container, Cta, Gradient, Reveal, landing, useIsDesktop } from './primitives';
 
 function FinalCta({ onStart }: { onStart: () => void }) {
@@ -30,30 +31,68 @@ function FinalCta({ onStart }: { onStart: () => void }) {
   );
 }
 
-function FooterLink({ label, onPress }: { label: string; onPress?: () => void }) {
+const sectionFromHash = (href: string): SectionKey | null => {
+  const match = href.match(/^\/?#(\w+)$/);
+  return (match?.[1] as SectionKey | undefined) ?? null;
+};
+
+function FooterLink({
+  link,
+  onNavigate,
+  onRoute,
+}: {
+  link: FooterLinkItem;
+  onNavigate: (key: SectionKey) => void;
+  onRoute: (href: string) => void;
+}) {
   const [hovered, setHovered] = useState(false);
-  if (!onPress) {
-    return <Text style={styles.footerLink}>{label}</Text>;
+  if (Platform.OS === 'web') {
+    return (
+      <a
+        href={link.href}
+        target={link.external ? '_blank' : undefined}
+        rel={link.external ? 'noopener noreferrer' : undefined}
+        style={{ textDecoration: 'none' }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <Text style={[styles.footerLink, hovered && styles.footerLinkHover]}>{link.label}</Text>
+      </a>
+    );
   }
   return (
-    <Pressable onPress={onPress} onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)}>
-      <Text style={[styles.footerLink, hovered && styles.footerLinkHover]}>{label}</Text>
+    <Pressable
+      accessibilityRole="link"
+      onPress={() => {
+        const section = sectionFromHash(link.href);
+        if (section) {
+          onNavigate(section);
+        } else {
+          onRoute(link.href);
+        }
+      }}
+    >
+      <Text style={styles.footerLink}>{link.label}</Text>
     </Pressable>
   );
 }
 
 function FooterLinks({ onNavigate }: { onNavigate: (key: SectionKey) => void }) {
+  const router = useRouter();
+  const onRoute = (href: string) => {
+    if (href === '/daftar' || href === '/masuk') {
+      router.push(href);
+    } else {
+      void Linking.openURL(href);
+    }
+  };
   return (
     <View style={styles.footerRows}>
       {footerColumns.map((column) => (
         <View key={column.title} style={styles.footerCol}>
           <Text style={styles.colTitle}>{column.title}</Text>
           {column.links.map((link) => (
-            <FooterLink
-              key={link.label}
-              label={link.label}
-              onPress={link.key ? () => onNavigate(link.key as SectionKey) : undefined}
-            />
+            <FooterLink key={link.label} link={link} onNavigate={onNavigate} onRoute={onRoute} />
           ))}
         </View>
       ))}

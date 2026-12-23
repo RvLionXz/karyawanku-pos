@@ -1,5 +1,5 @@
-import { useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Platform, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useRouter } from 'expo-router';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
@@ -21,6 +21,16 @@ export function LandingPage() {
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [offsets, setOffsets] = useState<Partial<Record<SectionKey, number>>>({});
   const [scrolled, setScrolled] = useState(false);
+  const hashHandled = useRef(false);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || hashHandled.current || typeof window === 'undefined') return;
+    const key = window.location.hash.replace('#', '') as SectionKey;
+    const y = offsets[key];
+    if (y == null) return;
+    hashHandled.current = true;
+    scrollRef.current?.scrollTo({ y: Math.max(y - NAV_OFFSET, 0), animated: false });
+  }, [offsets]);
 
   const register = (key: SectionKey) => (event: LayoutChangeEvent) => {
     const y = event.nativeEvent.layout.y;
@@ -50,16 +60,16 @@ export function LandingPage() {
       >
         <View>
           <Hero onNavigate={go} onStart={start} />
-          <View onLayout={register('fitur')}>
+          <View nativeID="fitur" onLayout={register('fitur')}>
             <Features />
           </View>
-          <View onLayout={register('solusi')}>
+          <View nativeID="solusi" onLayout={register('solusi')}>
             <Highlights />
           </View>
-          <View onLayout={register('harga')}>
+          <View nativeID="harga" onLayout={register('harga')}>
             <Pricing onStart={start} />
           </View>
-          <View onLayout={register('faq')}>
+          <View nativeID="faq" onLayout={register('faq')}>
             <Faq />
           </View>
           <Closing onStart={start} onNavigate={go} />

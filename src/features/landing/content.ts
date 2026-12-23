@@ -128,6 +128,10 @@ export const faqs: { q: string; a: string }[] = [
     q: 'Apakah data toko saya aman?',
     a: 'Data dienkripsi dan dipisah per toko, sehingga hanya akun yang berhak yang bisa mengaksesnya.',
   },
+  {
+    q: 'Bisakah mengelola lebih dari satu cabang?',
+    a: 'Fitur multi-cabang belum tersedia dan sedang kami siapkan — akan segera hadir. Saat ini Karyawanku dirancang untuk satu toko per akun.',
+  },
 ];
 
 export const testimonials: { quote: string; initial: string; name: string; role: string }[] = [
@@ -154,24 +158,39 @@ export const testimonials: { quote: string; initial: string; name: string; role:
   },
 ];
 
+export type FooterLinkItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
 export const footerColumns: {
   title: string;
-  links: { label: string; key?: SectionKey }[];
+  links: FooterLinkItem[];
 }[] = [
   {
     title: 'Produk',
     links: [
-      { label: 'Fitur', key: 'fitur' },
-      { label: 'Harga', key: 'harga' },
-      { label: 'Demo', key: 'fitur' },
+      { label: 'Fitur', href: '/#fitur' },
+      { label: 'Harga', href: '/#harga' },
+      { label: 'FAQ', href: '/#faq' },
     ],
   },
   {
-    title: 'Perusahaan',
-    links: [{ label: 'Tentang' }, { label: 'Blog' }, { label: 'Karier' }],
+    title: 'Akun',
+    links: [
+      { label: 'Daftar gratis', href: '/daftar' },
+      { label: 'Masuk', href: '/masuk' },
+    ],
   },
   {
-    title: 'Dukungan',
-    links: [{ label: 'Pusat Bantuan' }, { label: 'Kontak' }, { label: 'Kebijakan Privasi' }],
+    title: 'Proyek',
+    links: [
+      {
+        label: 'GitHub karyawanku-pos',
+        href: 'https://github.com/RvLionXz/karyawanku-pos',
+        external: true,
+      },
+    ],
   },
 ];

@@ -7,13 +7,14 @@
 - Platform: Web (browser) dan Android (APK)
 - Untuk: warung, kedai, UMKM makanan & minuman
 - Bahasa: Indonesia
-- Harga: tersedia paket Gratis; paket berbayar Pro dan Bisnis
+- Harga: Gratis Rp0; Pro Rp59.000/bln atau Rp590.000/thn; Bisnis Rp129.000/bln (harga launch, normal Rp149.000) atau Rp1.290.000/thn
 
 ## Fitur
 - Kasir cepat: keranjang, diskon, catatan, pembayaran tunai & non-tunai, struk cetak/digital.
 - Produk & stok: kelola produk & kategori, stok otomatis, riwayat perubahan stok, peringatan stok menipis.
 - Laporan: omzet, produk terlaris, metode pembayaran, riwayat & detail transaksi dengan filter periode.
 - Multi-tenant: data tiap toko terisolasi; satu pemilik per bisnis.
+- Multi-cabang & staf multi-pengguna: segera hadir (belum tersedia).
 
 ## Halaman penting
 - [Beranda](https://karyawanku.web.id/): ringkasan produk, fitur, harga, dan FAQ.
