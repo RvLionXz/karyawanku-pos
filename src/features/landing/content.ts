@@ -91,7 +91,7 @@ export const plans: Plan[] = [
     price: 'Rp149rb',
     period: '/bulan',
     popular: false,
-    features: ['Multi cabang', 'Kasir tanpa batas', 'Laporan konsolidasi', 'Dukungan prioritas'],
+    features: ['Multi cabang (segera)', 'Kasir tanpa batas', 'Laporan konsolidasi', 'Dukungan prioritas'],
     cta: 'Pilih Bisnis',
     ctaVariant: 'soft',
   },
@@ -108,7 +108,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Bisakah mengelola lebih dari satu cabang?',
-    a: 'Bisa pada paket Bisnis. Kamu dapat memantau stok dan laporan semua cabang dalam satu dasbor.',
+    a: 'Fitur multi-cabang belum tersedia dan sedang kami siapkan — akan segera hadir. Saat ini Karyawanku dirancang untuk satu toko per akun.',
   },
   {
     q: 'Apakah data toko saya aman?',
@@ -140,24 +140,39 @@ export const testimonials: { quote: string; initial: string; name: string; role:
   },
 ];
 
+export type FooterLinkItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
 export const footerColumns: {
   title: string;
-  links: { label: string; key?: SectionKey }[];
+  links: FooterLinkItem[];
 }[] = [
   {
     title: 'Produk',
     links: [
-      { label: 'Fitur', key: 'fitur' },
-      { label: 'Harga', key: 'harga' },
-      { label: 'Demo', key: 'fitur' },
+      { label: 'Fitur', href: '/#fitur' },
+      { label: 'Harga', href: '/#harga' },
+      { label: 'FAQ', href: '/#faq' },
     ],
   },
   {
-    title: 'Perusahaan',
-    links: [{ label: 'Tentang' }, { label: 'Blog' }, { label: 'Karier' }],
+    title: 'Akun',
+    links: [
+      { label: 'Daftar gratis', href: '/daftar' },
+      { label: 'Masuk', href: '/masuk' },
+    ],
   },
   {
-    title: 'Dukungan',
-    links: [{ label: 'Pusat Bantuan' }, { label: 'Kontak' }, { label: 'Kebijakan Privasi' }],
+    title: 'Proyek',
+    links: [
+      {
+        label: 'GitHub karyawanku-pos',
+        href: 'https://github.com/RvLionXz/karyawanku-pos',
+        external: true,
+      },
+    ],
   },
 ];
